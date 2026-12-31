@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e7">
+<title>NirobBuilds Admin — ওয়েবসাইট বদলাও</title>
+<link rel="icon" type="image/png" href="nottiva-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232038; --ink-soft:#5b5670; --purple:#6c4cf1; --purple-deep:#4c2fd6; --teal:#0ea5a4;
+    --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78);
+    --rim:rgba(255,255,255,.9); --shadow:0 18px 44px rgba(84,72,160,.16);
+    --danger:#d63a4e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);min-height:100dvh;
+    background:
+      radial-gradient(560px 380px at 8% -4%, rgba(167,139,250,.42), transparent 62%),
+      radial-gradient(520px 360px at 102% 12%, rgba(45,212,191,.34), transparent 62%),
+      radial-gradient(480px 420px at 50% 108%, rgba(249,168,212,.36), transparent 62%),
+      linear-gradient(160deg,#f8f2e7,#f3ecdf 55%,#efe7f5);
+    background-attachment:fixed;
+  }
+  h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;margin:0}
+  button{font-family:inherit;cursor:pointer}
+  .glass{
+    background:var(--glass);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);
+    border:1px solid var(--rim);border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 #fff;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 190px}
+  header.top{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
+  header.top img{width:46px;height:46px;border-radius:14px;box-shadow:0 8px 20px rgba(84,72,160,.25)}
+  header.top .ttl{flex:1;min-width:0}
+  header.top h1{font-size:1.35rem;line-height:1.15}
+  header.top p{margin:0;color:var(--ink-soft);font-size:.9rem}
+  .icon-btn{
+    border:1px solid var(--rim);background:var(--glass-strong);color:var(--ink);
+    border-radius:999px;padding:9px 14px;font-weight:600;font-size:.9rem;box-shadow:inset 0 1px 0 #fff;
+  }
+  .btn{
+    border:0;border-radius:999px;padding:14px 22px;font-size:1rem;font-weight:700;color:#fff;width:100%;
+    background:linear-gradient(135deg,var(--purple),#8b5cf6 55%,var(--teal));
+    box-shadow:0 12px 26px rgba(108,76,241,.35),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.55}
+  .btn-glass{
+    background:var(--glass-strong);color:var(--ink);border:1px solid var(--rim);
+    box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(84,72,160,.12);
+  }
+  .btn-danger{background:linear-gradient(135deg,#e05260,var(--danger));box-shadow:0 12px 26px rgba(214,58,78,.3)}
+  #signinView{padding-top:8vh}
+  .signin-card{padding:30px 24px;text-align:center}
+  .signin-card img{width:84px;height:84px;border-radius:24px;box-shadow:0 14px 30px rgba(84,72,160,.3)}
+  .signin-card h2{font-size:1.6rem;margin:14px 0 4px}
+  .signin-card p{color:var(--ink-soft);line-height:1.7;margin:6px 0 18px}
+  .field{margin:0 0 16px;text-align:left}
+  .field label{display:block;font-weight:700;margin:0 4px 7px;font-size:.98rem}
+  .field .hint{color:var(--ink-soft);font-size:.86rem;line-height:1.55;margin:6px 4px 0}
+  input[type=text],input[type=password],textarea{
+    width:100%;border:1px solid var(--rim);background:rgba(255,255,255,.85);color:var(--ink);
+    border-radius:18px;padding:13px 16px;font-family:inherit;font-size:1rem;outline:none;
+    box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(84,72,160,.08);
+  }
+  input:focus,textarea:focus{border-color:rgba(108,76,241,.55);box-shadow:0 0 0 3px rgba(108,76,241,.18)}
+  textarea{resize:vertical;line-height:1.65;min-height:52px}
+  textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+  .err{
+    display:none;background:rgba(214,58,78,.1);border:1px solid rgba(214,58,78,.35);color:#9c1f31;
+    border-radius:16px;padding:12px 16px;line-height:1.6;margin:0 0 16px;text-align:left;
+  }
+  .sec-head{display:flex;align-items:center;gap:10px;margin:4px 2px 14px}
+  .sec-head h2{font-size:1.4rem;flex:1}
+  .count-pill{background:rgba(108,76,241,.13);color:var(--purple-deep);border:1px solid rgba(108,76,241,.2);
+    border-radius:999px;padding:3px 12px;font-weight:700;font-size:.88rem}
+  .item-card{padding:18px;margin:0 0 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .item-card .main{flex:1;min-width:0}
+  .item-card h3{font-size:1.12rem;line-height:1.4}
+  .item-card p{margin:4px 0 0;color:var(--ink-soft);line-height:1.6;font-size:.94rem;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item-card .badge{display:inline-block;background:rgba(14,165,164,.14);color:#0b6e6d;border:1px solid rgba(14,165,164,.25);
+    border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+  .item-card img.thumb{width:52px;height:52px;border-radius:16px;object-fit:cover;box-shadow:0 8px 18px rgba(84,72,160,.22)}
+  .row-btns{display:flex;flex-direction:column;gap:6px}
+  .mini-btn{border:1px solid var(--rim);background:var(--glass-strong);border-radius:12px;width:38px;height:34px;
+    font-size:1rem;color:var(--ink);box-shadow:inset 0 1px 0 #fff}
+  .mini-btn:disabled{opacity:.35}
+  .empty{padding:28px 22px;text-align:center;color:var(--ink-soft);line-height:1.7;margin-bottom:14px}
+  #publishBar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(608px,calc(100% - 32px));z-index:30;
+    padding:14px 16px;display:none;align-items:center;gap:12px;
+  }
+  #publishBar.show{display:flex}
+  #publishBar p{margin:0;flex:1;line-height:1.5;font-size:.95rem}
+  #publishBar .btn{width:auto;padding:12px 20px;white-space:nowrap}
+  nav.bottom{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+    width:min(608px,calc(100% - 24px));z-index:40;display:none;
+    padding:8px;border-radius:999px;
+  }
+  nav.bottom.show{display:flex}
+  nav.bottom button{
+    flex:1;border:0;background:transparent;border-radius:999px;padding:10px 2px;color:var(--ink-soft);
+    font-weight:700;font-size:.92rem;line-height:1.25;
+  }
+  nav.bottom button .ic{display:block;font-size:1.25rem}
+  nav.bottom button.active{
+    background:rgba(255,255,255,.92);color:var(--purple-deep);
+    box-shadow:0 8px 20px rgba(84,72,160,.18),inset 0 1px 0 #fff;
+  }
+  #editorView{display:none}
+  .editor-card{padding:22px 20px}
+  .editor-head{display:flex;align-items:center;gap:10px;margin:2px 2px 16px}
+  .editor-head h2{flex:1;font-size:1.35rem}
+  .upload-row{display:flex;gap:10px;margin-top:10px}
+  .upload-row .icon-btn{flex:1;padding:12px}
+  .editor-actions{display:grid;gap:12px;margin-top:20px}
+  #toast{
+    position:fixed;left:50%;bottom:calc(170px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    width:min(560px,calc(100% - 40px));z-index:60;padding:15px 18px;text-align:center;line-height:1.6;
+    opacity:0;pointer-events:none;transition:.25s;font-weight:600;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast.bad{color:#9c1f31}
+  .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;
+    border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="signinView">
+    <div class="glass signin-card">
+      <img src="nottiva-logo.png" alt="NirobBuilds লোগো">
+      <h2>NirobBuilds Admin</h2>
+      <p>তোমার ওয়েবসাইটের অ্যাপ, টিপস, কোড আর প্রম্পট এখান থেকে বদলাও — ঠিক তোমার অ্যাপের মতোই।</p>
+      <div class="err" id="signinErr"></div>
+      <div class="field">
+        <label for="tokenInput">GitHub Token</label>
+        <input type="password" id="tokenInput" autocomplete="off" placeholder="Token টা এখানে paste করো">
+        <p class="hint">Token টা শুধু এই ফোনের browser এই থাকবে, আর শুধু GitHub এই পাঠানো হবে। কাউকে পাঠিও না, screenshot এও দেখিও না।</p>
+      </div>
+      <button class="btn" id="signinBtn" type="button">ঢুকো</button>
+    </div>
+  </section>
+
+  <section id="mainView" style="display:none">
+    <header class="top">
+      <img src="nottiva-logo.png" alt="">
+      <div class="ttl">
+        <h1>NirobBuilds Admin</h1>
+        <p id="statusLine">ওয়েবসাইটের কনটেন্ট বদলাও</p>
+      </div>
+      <button class="icon-btn" id="signoutBtn" type="button">বের হও</button>
+    </header>
+    <div class="sec-head">
+      <h2 id="secTitle"></h2>
+      <span class="count-pill" id="secCount"></span>
+    </div>
+    <div id="itemList"></div>
+    <button class="btn btn-glass" id="addBtn" type="button"></button>
+  </section>
+
+  <section id="editorView">
+    <div class="editor-head">
+      <button class="icon-btn" id="backBtn" type="button">← ফিরে যাও</button>
+      <h2 id="editorTitle"></h2>
+    </div>
+    <div class="glass editor-card">
+      <div class="err" id="editorErr"></div>
+      <div id="formFields"></div>
+      <div class="editor-actions">
+        <button class="btn" id="applyBtn" type="button">ঠিক আছে, রেখে দাও</button>
+        <button class="btn btn-danger" id="deleteBtn" type="button">এটা মুছে ফেলো</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="publishBar" class="glass">
+  <p><b>বদল করা হয়েছে।</b><br>Publish দিলে ওয়েবসাইটে উঠবে (১–২ মিনিট লাগতে পারে)।</p>
+  <button class="btn" id="publishBtn" type="button">Publish করো</button>
+</div>
+
+<nav class="bottom glass" id="bottomNav"></nav>
+<div id="toast" class="glass" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var REPO='Nirob-04/Nirob-04.github.io';
+var API='https://api.github.com/repos/'+REPO+'/contents/';
+var TOKEN_KEY='nirobbuilds_admin_token';
+
+var SECTIONS={
+  apps:{label:'অ্যাপস',icon:'📱',titleField:'name',subField:'badge',addLabel:'＋ নতুন অ্যাপ যোগ করো',
+    empty:'এখনো কোনো অ্যাপ নেই। নিচের বোতামে চাপ দিয়ে প্রথম অ্যাপটা যোগ করো।',
+    fields:[
+      {key:'name',label:'অ্যাপের নাম *',type:'text',required:true},
+      {key:'badge',label:'ছোট ব্যাজ (নামের উপরে)',type:'text',hint:'যেমন: নোট অ্যাপ · ফ্রি'},
+      {key:'description',label:'অ্যাপ সম্পর্কে',type:'textarea',rows:3},
+      {key:'chips',label:'ছোট তথ্য (প্রতি লাইনে একটা)',type:'lines',hint:'যেমন: ভার্সন 1.0 / Android 8+ / সম্পূর্ণ ফ্রি — প্রতি লাইনে একটা করে লেখো।'},
+      {key:'features',label:'ফিচার (প্রতি লাইনে একটা)',type:'lines',rows:6},
+      {key:'logo',label:'লোগোর ছবি',type:'text',upload:true,hint:'ছবি upload করলে নামটা নিজে বসে যাবে। ছোট ছবি দিও (১ MB-এর নিচে)।'},
+      {key:'logo_alt',label:'লোগোর বর্ণনা (ছবি না উঠলে দেখাবে)',type:'text'},
+      {key:'video',label:'প্রমো ভিডিওর ফাইলের নাম',type:'text',hint:'বড় ভিডিও/APK এখানে upload কোরো না — GitHub ওয়েবসাইট থেকে upload করে শুধু ফাইলের নামটা এখানে লেখো।'},
+      {key:'video_poster',label:'ভিডিওর পোস্টার ছবি',type:'text',upload:true},
+      {key:'download_url',label:'ডাউনলোড ফাইলের নাম / লিংক',type:'text',hint:'APK ফাইলটা GitHub ওয়েবসাইট থেকে upload করে ফাইলের নামটা এখানে লেখো।'},
+      {key:'download_label',label:'ডাউনলোড বোতামের লেখা',type:'text',hint:'যেমন: APK ডাউনলোড'},
+      {key:'note',label:'নিচের ছোট নোট',type:'textarea',rows:2},
+      {key:'search_keywords',label:'খোঁজার শব্দ (search)',type:'text',hint:'মানুষ যেসব শব্দ লিখে খুঁজতে পারে, ফাঁক দিয়ে দিয়ে লেখো।'}
+    ]},
+  tips:{label:'টিপস',icon:'💡',titleField:'title',subField:'category',addLabel:'＋ নতুন টিপস যোগ করো',
+    empty:'এখনো কোনো টিপস নেই। নিচের বোতামে চাপ দিয়ে প্রথম টিপসটা যোগ করো।',
+    fields:[
+      {key:'category',label:'ক্যাটাগরি',type:'text',hint:'যেমন: Android টিপস / ব্যাটারি টিপস'},
+      {key:'title',label:'শিরোনাম *',type:'text',required:true},
+      {key:'summary',label:'ছোট করে সারাংশ',type:'textarea',rows:3},
+      {key:'details',label:'বিস্তারিত (প্রতি লাইনে একটা point)',type:'textarea',rows:8,hint:'প্রতি লাইনের শুরুতে "- " দাও। কোনো লেখা মোটা করতে চাইলে **লেখা** এভাবে লেখো।'},
+      {key:'search_keywords',label:'খোঁজার শব্দ (search)',type:'text'}
+    ]},
+  code:{label:'কোড',icon:'💻',titleField:'title',subField:null,addLabel:'＋ নতুন কোড যোগ করো',
+    empty:'এখনো কোনো কোড নেই। নিচের বোতামে চাপ দিয়ে প্রথম কোডটা যোগ করো।',
+    fields:[
+      {key:'title',label:'শিরোনাম *',type:'text',required:true},
+      {key:'description',label:'কোডটা কীসের, ছোট করে',type:'textarea',rows:3},
+      {key:'code',label:'কোড',type:'textarea',rows:10,mono:true},
+      {key:'search_keywords',label:'খোঁজার শব্দ (search)',type:'text'}
+    ]},
+  prompts:{label:'প্রম্পট',icon:'🎬',titleField:'title',subField:null,addLabel:'＋ নতুন প্রম্পট যোগ করো',
+    empty:'এখনো কোনো প্রম্পট নেই। নিচের বোতামে চাপ দিয়ে প্রথম প্রম্পটটা যোগ করো।',
+    fields:[
+      {key:'title',label:'শিরোনাম *',type:'text',required:true},
+      {key:'description',label:'প্রম্পটটা কীসের, ছোট করে',type:'textarea',rows:3},
+      {key:'prompt',label:'প্রম্পটের লেখা',type:'textarea',rows:10},
+      {key:'search_keywords',label:'খোঁজার শব্দ (search)',type:'text'}
+    ]}
+};
+var ORDER=['apps','tips','code','prompts'];
+
+var token='', data=null, sha=null, section='apps', dirty=false;
+var editing=null;
+
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var toastTimer=null;
+function toast(msg,bad){
+  var t=$('toast'); t.textContent=msg; t.className='glass show'+(bad?' bad':'');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.className='glass';},4200);
+}
+function showErr(id,msg){var e=$(id); if(msg){e.textContent=msg;e.style.display='block';}else{e.style.display='none';}}
+
+function b64ToText(b64){
+  var bin=atob(String(b64).replace(/\s/g,''));
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function textToB64(text){
+  var bytes=new TextEncoder().encode(text), bin='';
+  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
+  return btoa(bin);
+}
+function bytesToB64(buf){
+  var bytes=new Uint8Array(buf), bin='', CH=0x8000;
+  for(var i=0;i<bytes.length;i+=CH){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  }
+  return btoa(bin);
+}
+
+function api(path,opts){
+  opts=opts||{};
+  var headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'};
+  if(opts.body)headers['Content-Type']='application/json';
+  return fetch(API+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined})
+    .then(function(r){
+      return r.json().catch(function(){return{};}).then(function(j){
+        if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}
+        return j;
+      });
+    });
+}
+function loadContent(){
+  return api('content.json?ref=main').then(function(j){
+    sha=j.sha;
+    data=JSON.parse(b64ToText(j.content));
+    ORDER.forEach(function(k){if(!Array.isArray(data[k]))data[k]=[];});
+    dirty=false; updatePublishBar();
+    return data;
+  });
+}
+function friendlyError(e){
+  if(e.status===401)return 'Token টা ঠিক নেই বা মেয়াদ শেষ। নতুন token বানিয়ে আবার দাও।';
+  if(e.status===403)return 'Token টার অনুমতি নেই। Token বানানোর সময় Contents: Read and write দিয়েছিলে কিনা দেখো।';
+  if(e.status===404)return 'খুঁজে পাওয়া গেল না। Token টা এই ওয়েবসাইটের repository-র জন্য বানানো কিনা দেখো।';
+  return 'কাজটা হলো না ('+(e.message||'অজানা সমস্যা')+')। ইন্টারনেট দেখে আবার চেষ্টা করো।';
+}
+
+function show(view){
+  $('signinView').style.display=view==='signin'?'block':'none';
+  $('mainView').style.display=view==='main'?'block':'none';
+  $('editorView').style.display=view==='editor'?'block':'none';
+  $('bottomNav').className='bottom glass'+(view==='signin'?'':' show');
+  window.scrollTo(0,0);
+}
+function updatePublishBar(){$('publishBar').className='glass'+(dirty?' show':'');}
+function markDirty(){dirty=true;updatePublishBar();}
+
+function renderNav(){
+  $('bottomNav').innerHTML=ORDER.map(function(k){
+    return '<button type="button" data-sec="'+k+'" class="'+(k===section?'active':'')+'">'
+      +'<span class="ic">'+SECTIONS[k].icon+'</span>'+SECTIONS[k].label+'</button>';
+  }).join('');
+  Array.prototype.forEach.call($('bottomNav').querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){section=b.getAttribute('data-sec');show('main');renderList();});
+  });
+}
+function renderList(){
+  renderNav();
+  var cfg=SECTIONS[section], items=data[section];
+  $('secTitle').textContent=cfg.icon+' '+cfg.label;
+  $('secCount').textContent=items.length+'টা';
+  $('addBtn').textContent=cfg.addLabel;
+  if(!items.length){
+    $('itemList').innerHTML='<div class="glass empty">'+esc(cfg.empty)+'</div>';
+    return;
+  }
+  $('itemList').innerHTML=items.map(function(it,i){
+    var sub=cfg.subField&&it[cfg.subField]?'<span class="badge">'+esc(it[cfg.subField])+'</span><br>':'';
+    var desc=it.description||it.summary||'';
+    var thumb=section==='apps'&&it.logo?'<img class="thumb" src="'+esc(it.logo)+'" alt="">':'';
+    return '<div class="glass item-card" data-i="'+i+'">'+thumb
+      +'<div class="main">'+sub+'<h3>'+esc(it[cfg.titleField]||'(নাম নেই)')+'</h3>'
+      +(desc?'<p>'+esc(desc)+'</p>':'')+'</div>'
+      +'<div class="row-btns">'
+      +'<button type="button" class="mini-btn" data-move="-1" data-i="'+i+'" '+(i===0?'disabled':'')+' aria-label="উপরে নাও">↑</button>'
+      +'<button type="button" class="mini-btn" data-move="1" data-i="'+i+'" '+(i===items.length-1?'disabled':'')+' aria-label="নিচে নাও">↓</button>'
+      +'</div></div>';
+  }).join('');
+  Array.prototype.forEach.call($('itemList').querySelectorAll('.item-card'),function(card){
+    card.addEventListener('click',function(){openEditor(section,parseInt(card.getAttribute('data-i'),10));});
+  });
+  Array.prototype.forEach.call($('itemList').querySelectorAll('[data-move]'),function(b){
+    b.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var i=parseInt(b.getAttribute('data-i'),10), j=i+parseInt(b.getAttribute('data-move'),10);
+      var arr=data[section], tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp;
+      markDirty(); renderList();
+    });
+  });
+}
+
+function blankItem(cfg){
+  var o={}; cfg.fields.forEach(function(f){o[f.key]=f.type==='lines'?[]:'';}); return o;
+}
+function openEditor(sec,index){
+  section=sec; editing={section:sec,index:index};
+  var cfg=SECTIONS[sec];
+  var item=index>=0?data[sec][index]:blankItem(cfg);
+  $('editorTitle').textContent=(index>=0?'বদলাও: ':'নতুন: ')+cfg.label;
+  $('deleteBtn').style.display=index>=0?'block':'none';
+  showErr('editorErr','');
+  $('formFields').innerHTML=cfg.fields.map(function(f){
+    var val=item[f.key];
+    var input;
+    if(f.type==='textarea'||f.type==='lines'){
+      var text=f.type==='lines'?(Array.isArray(val)?val.join('\n'):''):(val||'');
+      input='<textarea id="f_'+f.key+'" rows="'+(f.rows||4)+'" class="'+(f.mono?'mono':'')+'">'+esc(text)+'</textarea>';
+    }else{
+      input='<input type="text" id="f_'+f.key+'" value="'+esc(val||'')+'">';
+    }
+    var upload=f.upload
+      ?'<div class="upload-row"><button type="button" class="icon-btn" data-upload="'+f.key+'">🖼 ছবি upload করো</button></div>'
+       +'<input type="file" id="file_'+f.key+'" accept="image/*" style="display:none">'
+      :'';
+    return '<div class="field"><label for="f_'+f.key+'">'+esc(f.label)+'</label>'+input+upload
+      +(f.hint?'<p class="hint">'+esc(f.hint)+'</p>':'')+'</div>';
+  }).join('');
+  Array.prototype.forEach.call($('formFields').querySelectorAll('[data-upload]'),function(b){
+    var key=b.getAttribute('data-upload');
+    b.addEventListener('click',function(){$('file_'+key).click();});
+    $('file_'+key).addEventListener('change',function(ev){
+      var file=ev.target.files[0]; if(file)uploadImage(file,key,b);
+      ev.target.value='';
+    });
+  });
+  show('editor');
+}
+function collectForm(){
+  var cfg=SECTIONS[editing.section], out={};
+  for(var n=0;n<cfg.fields.length;n++){
+    var f=cfg.fields[n], el=$('f_'+f.key), v=el.value;
+    if(f.required&&!v.trim()){showErr('editorErr','"'+f.label.replace(' *','')+'" ঘরটা খালি রাখা যাবে না।');el.focus();return null;}
+    out[f.key]=f.type==='lines'
+      ? v.split('\n').map(function(s){return s.trim();}).filter(Boolean)
+      : v.trim();
+  }
+  return out;
+}
+$('applyBtn').addEventListener('click',function(){
+  var item=collectForm(); if(!item)return;
+  if(editing.index>=0)data[editing.section][editing.index]=item;
+  else data[editing.section].push(item);
+  markDirty(); show('main'); renderList();
+  toast('রেখে দিলাম। ওয়েবসাইটে তুলতে নিচের Publish বোতামে চাপ দাও।');
+});
+$('deleteBtn').addEventListener('click',function(){
+  var cfg=SECTIONS[editing.section];
+  var name=data[editing.section][editing.index][cfg.titleField]||'এটা';
+  if(!confirm('"'+name+'" মুছে ফেলবে? Publish দিলে ওয়েবসাইট থেকেও চলে যাবে।'))return;
+  data[editing.section].splice(editing.index,1);
+  markDirty(); show('main'); renderList();
+  toast('মুছে ফেললাম। Publish দিলে ওয়েবসাইট থেকেও চলে যাবে।');
+});
+$('backBtn').addEventListener('click',function(){show('main');renderList();});
+$('addBtn').addEventListener('click',function(){openEditor(section,-1);});
+
+function uploadImage(file,fieldKey,btn){
+  if(file.size>1024*1024){toast('ছবিটা ১ MB-এর বেশি বড়। ছোট ছবি দাও।',true);return;}
+  var safe=file.name.replace(/[^A-Za-z0-9._-]/g,'-');
+  var path='uploads/'+Date.now()+'-'+safe;
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Upload হচ্ছে…';
+  file.arrayBuffer().then(function(buf){
+    return api(path.split('/').map(encodeURIComponent).join('/'),{
+      method:'PUT',
+      body:{message:'Admin panel থেকে ছবি upload: '+safe,content:bytesToB64(buf),branch:'main'}
+    });
+  }).then(function(){
+    $('f_'+fieldKey).value=path;
+    toast('ছবি upload হয়েছে ✓ নামটা বসিয়ে দিলাম।');
+  }).catch(function(e){
+    toast(friendlyError(e),true);
+  }).then(function(){
+    btn.disabled=false; btn.textContent='🖼 ছবি upload করো';
+  });
+}
+
+$('publishBtn').addEventListener('click',function(){
+  var btn=$('publishBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Publish হচ্ছে…';
+  api('content.json',{
+    method:'PUT',
+    body:{message:'Admin panel থেকে ওয়েবসাইটের কনটেন্ট বদলানো হয়েছে',
+          content:textToB64(JSON.stringify(data,null,2)+'\n'),sha:sha,branch:'main'}
+  }).then(function(j){
+    sha=j.content.sha; dirty=false; updatePublishBar();
+    toast('Publish হয়ে গেছে 🎉 ১–২ মিনিটে ওয়েবসাইটে দেখা যাবে।');
+  }).catch(function(e){
+    if(e.status===409||e.status===422){
+      toast('ওয়েবসাইটের কনটেন্ট অন্য জায়গা থেকে বদলে গেছে। পেজটা আবার লোড করে নতুন করে বদলাও।',true);
+    }else toast(friendlyError(e),true);
+  }).then(function(){
+    btn.disabled=false; btn.textContent='Publish করো';
+  });
+});
+
+function enterApp(){
+  show('main'); renderList();
+}
+function trySignIn(tok,fromStored){
+  token=tok;
+  var btn=$('signinBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>দেখছি…';
+  showErr('signinErr','');
+  return loadContent().then(function(){
+    try{localStorage.setItem(TOKEN_KEY,token);}catch(e){}
+    enterApp();
+  }).catch(function(e){
+    token='';
+    if(fromStored&&(e.status===401||e.status===403)){
+      try{localStorage.removeItem(TOKEN_KEY);}catch(err){}
+      showErr('signinErr','আগের token টার মেয়াদ শেষ বা অনুমতি নেই। নতুন token বানিয়ে দাও।');
+    }else{
+      showErr('signinErr',friendlyError(e));
+    }
+    show('signin');
+  }).then(function(){
+    btn.disabled=false; btn.textContent='ঢুকো';
+  });
+}
+$('signinBtn').addEventListener('click',function(){
+  var tok=$('tokenInput').value.trim();
+  if(!tok){showErr('signinErr','আগে token টা paste করো।');return;}
+  trySignIn(tok,false);
+});
+$('tokenInput').addEventListener('keydown',function(ev){
+  if(ev.key==='Enter')$('signinBtn').click();
+});
+$('signoutBtn').addEventListener('click',function(){
+  if(dirty&&!confirm('Publish না করা বদল আছে। বের হলে সেগুলো হারিয়ে যাবে। তবু বের হবে?'))return;
+  token=''; data=null; sha=null; dirty=false; updatePublishBar();
+  try{localStorage.removeItem(TOKEN_KEY);}catch(e){}
+  $('tokenInput').value='';
+  show('signin');
+  toast('বের হয়ে গেছো।');
+});
+
+var stored='';
+try{stored=localStorage.getItem(TOKEN_KEY)||'';}catch(e){}
+if(stored){trySignIn(stored,true);}
+else show('signin');
+
+window.__adminTest={SECTIONS:SECTIONS,ORDER:ORDER,textToB64:textToB64,b64ToText:b64ToText,
+  getData:function(){return data;},getSha:function(){return sha;}};
+})();
+</script>
+</body>
+</html>
