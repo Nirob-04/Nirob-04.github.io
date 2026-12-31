@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e7">
+<title>NirobBuilds Admin</title>
+<link rel="icon" type="image/png" href="nottiva-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232038; --ink-soft:#5b5670; --purple:#6c4cf1; --purple-deep:#4c2fd6; --teal:#0ea5a4;
+    --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.78);
+    --rim:rgba(255,255,255,.9); --shadow:0 18px 44px rgba(84,72,160,.16);
+    --danger:#d63a4e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Hind Siliguri",system-ui,sans-serif;color:var(--ink);min-height:100dvh;
+    background:
+      radial-gradient(560px 380px at 8% -4%, rgba(167,139,250,.42), transparent 62%),
+      radial-gradient(520px 360px at 102% 12%, rgba(45,212,191,.34), transparent 62%),
+      radial-gradient(480px 420px at 50% 108%, rgba(249,168,212,.36), transparent 62%),
+      linear-gradient(160deg,#f8f2e7,#f3ecdf 55%,#efe7f5);
+    background-attachment:fixed;
+  }
+  h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;margin:0}
+  button{font-family:inherit;cursor:pointer}
+  .glass{
+    background:var(--glass);backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);
+    border:1px solid var(--rim);border-radius:26px;box-shadow:var(--shadow),inset 0 1px 0 #fff;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:18px 16px 190px}
+  header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 16px}
+  header.top img{width:46px;height:46px;border-radius:14px;box-shadow:0 8px 20px rgba(84,72,160,.25)}
+  header.top .ttl{flex:1;min-width:0}
+  header.top h1{font-size:1.3rem;line-height:1.15}
+  header.top p{margin:0;color:var(--ink-soft);font-size:.9rem}
+  .icon-btn{
+    border:1px solid var(--rim);background:var(--glass-strong);color:var(--ink);
+    border-radius:999px;padding:9px 14px;font-weight:600;font-size:.9rem;box-shadow:inset 0 1px 0 #fff;
+  }
+  .gear-btn{width:44px;height:44px;padding:0;font-size:1.25rem;display:grid;place-items:center}
+  .lang-pill{display:flex;border:1px solid var(--rim);background:var(--glass-strong);border-radius:999px;padding:3px;box-shadow:inset 0 1px 0 #fff}
+  .lang-pill button{border:0;background:transparent;border-radius:999px;padding:6px 11px;font-weight:700;font-size:.88rem;color:var(--ink-soft)}
+  .lang-pill button.active{background:linear-gradient(135deg,var(--purple),#8b5cf6);color:#fff;box-shadow:0 6px 14px rgba(108,76,241,.35)}
+  .btn{
+    border:0;border-radius:999px;padding:14px 22px;font-size:1rem;font-weight:700;color:#fff;width:100%;
+    background:linear-gradient(135deg,var(--purple),#8b5cf6 55%,var(--teal));
+    box-shadow:0 12px 26px rgba(108,76,241,.35),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.55}
+  .btn-glass{
+    background:var(--glass-strong);color:var(--ink);border:1px solid var(--rim);
+    box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(84,72,160,.12);
+  }
+  .btn-danger{background:linear-gradient(135deg,#e05260,var(--danger));box-shadow:0 12px 26px rgba(214,58,78,.3)}
+  #signinView{padding-top:6vh}
+  .signin-top{display:flex;justify-content:flex-end;margin-bottom:14px}
+  .signin-card{padding:30px 24px;text-align:center}
+  .signin-card img{width:84px;height:84px;border-radius:24px;box-shadow:0 14px 30px rgba(84,72,160,.3)}
+  .signin-card h2{font-size:1.6rem;margin:14px 0 4px}
+  .signin-card p{color:var(--ink-soft);line-height:1.7;margin:6px 0 18px}
+  .field{margin:0 0 16px;text-align:left}
+  .field label{display:block;font-weight:700;margin:0 4px 7px;font-size:.98rem}
+  .field .hint{color:var(--ink-soft);font-size:.86rem;line-height:1.55;margin:6px 4px 0}
+  input[type=text],input[type=password],input[type=search],textarea{
+    width:100%;border:1px solid var(--rim);background:rgba(255,255,255,.85);color:var(--ink);
+    border-radius:18px;padding:13px 16px;font-family:inherit;font-size:1rem;outline:none;
+    box-shadow:inset 0 1px 0 #fff,0 6px 16px rgba(84,72,160,.08);
+  }
+  input:focus,textarea:focus{border-color:rgba(108,76,241,.55);box-shadow:0 0 0 3px rgba(108,76,241,.18)}
+  textarea{resize:vertical;line-height:1.65;min-height:52px}
+  textarea.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+  .err{
+    display:none;background:rgba(214,58,78,.1);border:1px solid rgba(214,58,78,.35);color:#9c1f31;
+    border-radius:16px;padding:12px 16px;line-height:1.6;margin:0 0 16px;text-align:left;
+  }
+  .sec-head{display:flex;align-items:center;gap:10px;margin:4px 2px 12px}
+  .sec-head h2{font-size:1.4rem;flex:1}
+  .count-pill{background:rgba(108,76,241,.13);color:var(--purple-deep);border:1px solid rgba(108,76,241,.2);
+    border-radius:999px;padding:3px 12px;font-weight:700;font-size:.88rem}
+  .search-row{margin:0 0 14px}
+  .search-row input{border-radius:999px;padding:12px 20px}
+  .item-card{padding:18px;margin:0 0 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+  .item-card .main{flex:1;min-width:0}
+  .item-card h3{font-size:1.12rem;line-height:1.4}
+  .item-card p{margin:4px 0 0;color:var(--ink-soft);line-height:1.6;font-size:.94rem;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .item-card .badge{display:inline-block;background:rgba(14,165,164,.14);color:#0b6e6d;border:1px solid rgba(14,165,164,.25);
+    border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:700;margin-bottom:6px}
+  .item-card img.thumb{width:52px;height:52px;border-radius:16px;object-fit:cover;box-shadow:0 8px 18px rgba(84,72,160,.22)}
+  .row-btns{display:flex;flex-direction:column;gap:6px}
+  .mini-btn{border:1px solid var(--rim);background:var(--glass-strong);border-radius:12px;width:38px;height:34px;
+    font-size:1rem;color:var(--ink);box-shadow:inset 0 1px 0 #fff}
+  .mini-btn:disabled{opacity:.35}
+  .empty{padding:28px 22px;text-align:center;color:var(--ink-soft);line-height:1.7;margin-bottom:14px}
+  #publishBar{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(608px,calc(100% - 32px));z-index:30;
+    padding:14px 16px;display:none;align-items:center;gap:12px;
+  }
+  #publishBar.show{display:flex}
+  #publishBar p{margin:0;flex:1;line-height:1.5;font-size:.95rem}
+  #publishBar .btn{width:auto;padding:12px 20px;white-space:nowrap}
+  nav.bottom{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));
+    width:min(608px,calc(100% - 24px));z-index:40;display:none;
+    padding:8px;border-radius:999px;
+  }
+  nav.bottom.show{display:flex}
+  nav.bottom button{
+    flex:1;border:0;background:transparent;border-radius:999px;padding:8px 2px;color:var(--ink-soft);
+    font-weight:700;font-size:.9rem;line-height:1.25;position:relative;
+  }
+  nav.bottom button .ic{display:block;font-size:1.25rem}
+  nav.bottom button .nbadge{
+    position:absolute;top:2px;right:calc(50% - 26px);background:var(--purple);color:#fff;border-radius:999px;
+    font-size:.68rem;font-weight:800;padding:1px 7px;line-height:1.5;
+  }
+  nav.bottom button.active{
+    background:rgba(255,255,255,.92);color:var(--purple-deep);
+    box-shadow:0 8px 20px rgba(84,72,160,.18),inset 0 1px 0 #fff;
+  }
+  #editorView,#settingsView{display:none}
+  .editor-card{padding:22px 20px}
+  .editor-head{display:flex;align-items:center;gap:10px;margin:2px 2px 16px}
+  .editor-head h2{flex:1;font-size:1.35rem}
+  .upload-row{display:flex;gap:10px;margin-top:10px}
+  .upload-row .icon-btn{flex:1;padding:12px}
+  .editor-actions{display:grid;gap:12px;margin-top:20px}
+  .link-preview{
+    margin-top:10px;background:rgba(108,76,241,.08);border:1px solid rgba(108,76,241,.2);
+    border-radius:16px;padding:12px 14px;line-height:1.6;word-break:break-all;font-size:.92rem;
+  }
+  .link-preview b{color:var(--purple-deep)}
+  .link-preview .row{display:flex;gap:10px;margin-top:10px}
+  .link-preview .row .icon-btn{flex:1;padding:10px}
+  .set-card{padding:20px;margin:0 0 14px}
+  .set-card h3{font-size:1.15rem;margin-bottom:6px}
+  .set-card p{color:var(--ink-soft);line-height:1.65;margin:0 0 14px;font-size:.95rem}
+  .set-card p:last-child{margin-bottom:0}
+  .set-row{display:flex;gap:10px;flex-wrap:wrap}
+  .set-row .icon-btn{flex:1;padding:12px;min-width:130px}
+  .set-row .btn{flex:1;width:auto}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid rgba(91,86,112,.14);line-height:1.55}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--ink-soft)}
+  .kv span:last-child{font-weight:700;text-align:right;word-break:break-all}
+  .lang-choice{display:flex;gap:10px}
+  .lang-choice button{
+    flex:1;border:1px solid var(--rim);background:var(--glass-strong);color:var(--ink);
+    border-radius:18px;padding:14px;font-weight:700;font-size:1rem;box-shadow:inset 0 1px 0 #fff;
+  }
+  .lang-choice button.active{background:linear-gradient(135deg,var(--purple),#8b5cf6);color:#fff;border-color:transparent}
+  #toast{
+    position:fixed;left:50%;bottom:calc(170px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    width:min(560px,calc(100% - 40px));z-index:60;padding:15px 18px;text-align:center;line-height:1.6;
+    opacity:0;pointer-events:none;transition:.25s;font-weight:600;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast.bad{color:#9c1f31}
+  .spin{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;
+    border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="signinView">
+    <div class="signin-top"><div class="lang-pill" id="langPillSignin"></div></div>
+    <div class="glass signin-card">
+      <img src="nottiva-logo.png" alt="NirobBuilds">
+      <h2>NirobBuilds Admin</h2>
+      <p id="signinSub"></p>
+      <div class="err" id="signinErr"></div>
+      <div class="field">
+        <label for="tokenInput">GitHub Token</label>
+        <input type="password" id="tokenInput" autocomplete="off">
+        <p class="hint" id="tokenHint"></p>
+      </div>
+      <button class="btn" id="signinBtn" type="button"></button>
+    </div>
+  </section>
+
+  <section id="mainView" style="display:none">
+    <header class="top">
+      <img src="nottiva-logo.png" alt="">
+      <div class="ttl">
+        <h1>NirobBuilds Admin</h1>
+        <p id="statusLine"></p>
+      </div>
+      <div class="lang-pill" id="langPillMain"></div>
+      <button class="icon-btn gear-btn" id="settingsBtn" type="button" aria-label="Settings">⚙️</button>
+    </header>
+    <div class="sec-head">
+      <h2 id="secTitle"></h2>
+      <span class="count-pill" id="secCount"></span>
+    </div>
+    <div class="search-row">
+      <input type="search" id="searchInput" autocomplete="off">
+    </div>
+    <div id="itemList"></div>
+    <button class="btn btn-glass" id="addBtn" type="button"></button>
+  </section>
+
+  <section id="editorView">
+    <div class="editor-head">
+      <button class="icon-btn" id="backBtn" type="button"></button>
+      <h2 id="editorTitle"></h2>
+    </div>
+    <div class="glass editor-card">
+      <div class="err" id="editorErr"></div>
+      <div id="formFields"></div>
+      <div class="editor-actions">
+        <button class="btn" id="applyBtn" type="button"></button>
+        <button class="btn btn-danger" id="deleteBtn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="settingsView">
+    <div class="editor-head">
+      <button class="icon-btn" id="settingsBackBtn" type="button"></button>
+      <h2 id="settingsTitle"></h2>
+    </div>
+    <div id="settingsBody"></div>
+  </section>
+</div>
+
+<div id="publishBar" class="glass">
+  <p id="publishText"></p>
+  <button class="btn" id="publishBtn" type="button"></button>
+</div>
+
+<nav class="bottom glass" id="bottomNav"></nav>
+<div id="toast" class="glass" role="status"></div>
+<input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
+
+<script>
+(function(){
+'use strict';
+var REPO='Nirob-04/Nirob-04.github.io';
+var SITE='https://nirob-04.github.io/';
+var API='https://api.github.com/repos/'+REPO+'/contents/';
+var TOKEN_KEY='nirobbuilds_admin_token';
+var LANG_KEY='nirobbuilds_admin_lang';
+var TOKEN_EXPIRY='2027-01-30';
+
+var STR={
+  bn:{
+    signinSub:'তোমার ওয়েবসাইটের অ্যাপ, টিপস, কোড আর প্রম্পট এখান থেকে বদলাও — ঠিক তোমার অ্যাপের মতোই।',
+    tokenPlaceholder:'Token টা এখানে paste করো',
+    tokenHint:'Token টা শুধু এই ফোনের browser এই থাকবে, আর শুধু GitHub এই পাঠানো হবে। কাউকে পাঠিও না, screenshot এও দেখিও না।',
+    signin:'ঢুকো', checking:'দেখছি…', statusLine:'ওয়েবসাইটের কনটেন্ট বদলাও',
+    settings:'⚙️ সেটিংস', back:'← ফিরে যাও', apply:'ঠিক আছে, রেখে দাও', delete:'এটা মুছে ফেলো',
+    publish:'Publish করো', publishing:'Publish হচ্ছে…',
+    publishText:'<b>বদল করা হয়েছে।</b><br>Publish দিলে ওয়েবসাইটে উঠবে (১–২ মিনিট লাগতে পারে)।',
+    searchPlaceholder:'🔍 খুঁজো…', itemsCount:function(n){return n+'টা';},
+    noName:'(নাম নেই)', moveUp:'উপরে নাও', moveDown:'নিচে নাও',
+    noResults:'কিছু পাওয়া গেল না। অন্য শব্দ লিখে খুঁজো।',
+    editPrefix:'বদলাও: ', newPrefix:'নতুন: ',
+    required:function(label){return '"'+label+'" ঘরটা খালি রাখা যাবে না।';},
+    keptToast:'রেখে দিলাম। ওয়েবসাইটে তুলতে নিচের Publish বোতামে চাপ দাও।',
+    deleteConfirm:function(name){return '"'+name+'" মুছে ফেলবে? Publish দিলে ওয়েবসাইট থেকেও চলে যাবে।';},
+    deletedToast:'মুছে ফেললাম। Publish দিলে ওয়েবসাইট থেকেও চলে যাবে।',
+    uploadImg:'🖼 ছবি upload করো', uploading:'Upload হচ্ছে…',
+    imgTooBig:'ছবিটা ১ MB-এর বেশি বড়। ছোট ছবি দাও।',
+    imgDone:'ছবি upload হয়েছে ✓ নামটা বসিয়ে দিলাম।',
+    publishDone:'Publish হয়ে গেছে 🎉 ১–২ মিনিটে ওয়েবসাইটে দেখা যাবে।',
+    publishConflict:'ওয়েবসাইটের কনটেন্ট অন্য জায়গা থেকে বদলে গেছে। পেজটা আবার লোড করে নতুন করে বদলাও।',
+    err401:'Token টা ঠিক নেই বা মেয়াদ শেষ। নতুন token বানিয়ে আবার দাও।',
+    err403:'Token টার অনুমতি নেই। Token বানানোর সময় Contents: Read and write দিয়েছিলে কিনা দেখো।',
+    err404:'খুঁজে পাওয়া গেল না। Token টা এই ওয়েবসাইটের repository-র জন্য বানানো কিনা দেখো।',
+    errGeneric:function(m){return 'কাজটা হলো না ('+m+')। ইন্টারনেট দেখে আবার চেষ্টা করো।';},
+    unknown:'অজানা সমস্যা',
+    oldToken:'আগের token টার মেয়াদ শেষ বা অনুমতি নেই। নতুন token বানিয়ে দাও।',
+    pasteTokenFirst:'আগে token টা paste করো।',
+    signoutConfirm:'Publish না করা বদল আছে। বের হলে সেগুলো হারিয়ে যাবে। তবু বের হবে?',
+    signedOut:'বের হয়ে গেছো।',
+    copy:'📋 Copy করো', copied:'Copy হয়ে গেছে ✓', copyFail:'Copy হলো না, লেখাটা ধরে copy করো।',
+    fullLink:'পুরো ডাউনলোড লিংক:', copyShare:'📤 শেয়ার লেখা copy',
+    setLanguage:'🌐 ভাষা / Language', setLanguageDesc:'Admin panel এর ভাষা বেছে নাও। ওয়েবসাইটের লেখা বদলাবে না।',
+    setAccount:'👤 অ্যাকাউন্ট', repoLabel:'Repository', siteLabel:'ওয়েবসাইট', tokenLabel:'Token',
+    tokenSaved:'এই ফোনে রাখা আছে ✓', tokenExpiryLabel:'Token-এর মেয়াদ শেষ',
+    tokenExpiryDesc:'মেয়াদ শেষ হলে GitHub এ নতুন token বানিয়ে (Contents: Read and write, শুধু এই repository) আবার sign in করলেই হবে।',
+    totalItems:'মোট কনটেন্ট', signOut:'বের হও (Sign out)',
+    setLinks:'🔗 লিংক', openSite:'🌐 ওয়েবসাইট খোলো', copyAdminLink:'📋 Admin লিংক copy',
+    adminLinkLabel:'Admin panel-এর ঠিকানা',
+    setBackup:'💾 Backup', backupDesc:'সব কনটেন্টের একটা copy ফোনে নামিয়ে রাখো। কিছু ভুল হলে এই ফাইল থেকে আবার ফিরিয়ে আনা যাবে।',
+    backupDownload:'⬇️ Backup নামাও', backupRestore:'⬆️ Backup থেকে ফিরিয়ে আনো',
+    backupDone:'Backup নামানো হয়েছে ✓ ফাইলটা যত্নে রেখো।',
+    restoreConfirm:'Backup ফাইলের কনটেন্ট দিয়ে এখনকার সব কনটেন্ট বদলে যাবে। তারপর Publish দিলে ওয়েবসাইটে উঠবে। রাজি?',
+    restoreDone:'Backup ফিরিয়ে আনা হয়েছে। ওয়েবসাইটে তুলতে Publish বোতামে চাপ দাও।',
+    restoreBad:'এই ফাইলটা ঠিক backup ফাইল না। content.json backup টাই দাও।',
+    setLinkMaker:'📱 অ্যাপ ডাউনলোড লিংক বানাও',
+    linkMakerDesc:'APK ফাইলটা আগে GitHub ওয়েবসাইট থেকে repository-তে upload করো, তারপর ফাইলের নামটা এখানে লিখলেই পুরো স্থায়ী ডাউনলোড লিংক তৈরি হয়ে যাবে।',
+    appNameLabel:'অ্যাপের নাম (শেয়ার লেখার জন্য)', appNamePlaceholder:'যেমন: Nottiva',
+    fileNameLabel:'ফাইলের নাম', fileNamePlaceholder:'যেমন: Nottiva-v1.3.1.apk',
+    yourLink:'তোমার ডাউনলোড লিংক:',
+    shareText:function(name,link){return '📱 '+(name||'আমার অ্যাপ')+' ডাউনলোড করো 👇\n'+link;},
+    typeFileName:'আগে ফাইলের নামটা লেখো।'
+  },
+  en:{
+    signinSub:'Edit your website apps, tips, code and prompts from here — just like your app.',
+    tokenPlaceholder:'Paste your token here',
+    tokenHint:'The token stays only in this phone browser and is sent only to GitHub. Never share it or show it in a screenshot.',
+    signin:'Sign in', checking:'Checking…', statusLine:'Edit your website content',
+    settings:'⚙️ Settings', back:'← Back', apply:'OK, keep it', delete:'Delete this',
+    publish:'Publish', publishing:'Publishing…',
+    publishText:'<b>You made changes.</b><br>Tap Publish to put them on the website (takes 1–2 minutes).',
+    searchPlaceholder:'🔍 Search…', itemsCount:function(n){return n+(n===1?' item':' items');},
+    noName:'(no name)', moveUp:'Move up', moveDown:'Move down',
+    noResults:'Nothing found. Try another word.',
+    editPrefix:'Edit: ', newPrefix:'New: ',
+    required:function(label){return 'The "'+label+'" field cannot be empty.';},
+    keptToast:'Kept. Tap the Publish button below to put it on the website.',
+    deleteConfirm:function(name){return 'Delete "'+name+'"? After Publish it will leave the website too.';},
+    deletedToast:'Deleted. After Publish it will leave the website too.',
+    uploadImg:'🖼 Upload image', uploading:'Uploading…',
+    imgTooBig:'The image is bigger than 1 MB. Use a smaller image.',
+    imgDone:'Image uploaded ✓ The name is filled in.',
+    publishDone:'Published 🎉 It will show on the website in 1–2 minutes.',
+    publishConflict:'The website content was changed somewhere else. Reload the page and make the change again.',
+    err401:'The token is wrong or expired. Make a new token and try again.',
+    err403:'The token has no permission. Check you gave Contents: Read and write when making it.',
+    err404:'Not found. Check the token was made for this website repository.',
+    errGeneric:function(m){return 'It did not work ('+m+'). Check your internet and try again.';},
+    unknown:'unknown problem',
+    oldToken:'The saved token expired or lost permission. Make a new token.',
+    pasteTokenFirst:'Paste the token first.',
+    signoutConfirm:'You have unpublished changes. Signing out will lose them. Sign out anyway?',
+    signedOut:'Signed out.',
+    copy:'📋 Copy', copied:'Copied ✓', copyFail:'Copy failed — press and hold the text to copy it.',
+    fullLink:'Full download link:', copyShare:'📤 Copy share text',
+    setLanguage:'🌐 Language / ভাষা', setLanguageDesc:'Choose the admin panel language. Website content does not change.',
+    setAccount:'👤 Account', repoLabel:'Repository', siteLabel:'Website', tokenLabel:'Token',
+    tokenSaved:'Saved on this phone ✓', tokenExpiryLabel:'Token expires',
+    tokenExpiryDesc:'When it expires, make a new token on GitHub (Contents: Read and write, only this repository) and sign in again.',
+    totalItems:'Total content', signOut:'Sign out',
+    setLinks:'🔗 Links', openSite:'🌐 Open website', copyAdminLink:'📋 Copy admin link',
+    adminLinkLabel:'Admin panel address',
+    setBackup:'💾 Backup', backupDesc:'Download a copy of all content to your phone. If something goes wrong, you can restore from this file.',
+    backupDownload:'⬇️ Download backup', backupRestore:'⬆️ Restore from backup',
+    backupDone:'Backup downloaded ✓ Keep the file safe.',
+    restoreConfirm:'All current content will be replaced by the backup file. Then tap Publish to put it on the website. OK?',
+    restoreDone:'Backup restored. Tap Publish to put it on the website.',
+    restoreBad:'This is not a valid backup file. Use the content.json backup.',
+    setLinkMaker:'📱 App download-link maker',
+    linkMakerDesc:'First upload the APK file to the repository from the GitHub website, then type the file name here to get the full permanent download link.',
+    appNameLabel:'App name (for the share text)', appNamePlaceholder:'e.g. Nottiva',
+    fileNameLabel:'File name', fileNamePlaceholder:'e.g. Nottiva-v1.3.1.apk',
+    yourLink:'Your download link:',
+    shareText:function(name,link){return '📱 Download '+(name||'my app')+' 👇\n'+link;},
+    typeFileName:'Type the file name first.'
+  }
+};
+
+var lang='bn';
+try{var savedLang=localStorage.getItem(LANG_KEY); if(savedLang==='en'||savedLang==='bn')lang=savedLang;}catch(e){}
+function t(key){return STR[lang][key];}
+function L(obj,base){return obj[base+'_'+lang]||obj[base+'_bn']||'';}
+
+function F(key,bn,en,type,extra){
+  var f={key:key,label_bn:bn,label_en:en,type:type||'text'};
+  if(extra)for(var k in extra)f[k]=extra[k];
+  return f;
+}
+var SECTIONS={
+  apps:{label_bn:'অ্যাপস',label_en:'Apps',icon:'📱',titleField:'name',subField:'badge',
+    addLabel_bn:'＋ নতুন অ্যাপ যোগ করো',addLabel_en:'＋ Add a new app',
+    empty_bn:'এখনো কোনো অ্যাপ নেই। নিচের বোতামে চাপ দিয়ে প্রথম অ্যাপটা যোগ করো।',
+    empty_en:'No apps yet. Tap the button below to add the first app.',
+    fields:[
+      F('name','অ্যাপের নাম *','App name *','text',{required:true}),
+      F('badge','ছোট ব্যাজ (নামের উপরে)','Small badge (above the name)','text',{hint_bn:'যেমন: নোট অ্যাপ · ফ্রি',hint_en:'e.g. Note app · Free'}),
+      F('description','অ্যাপ সম্পর্কে','About the app','textarea',{rows:3}),
+      F('chips','ছোট তথ্য (প্রতি লাইনে একটা)','Small facts (one per line)','lines',{hint_bn:'যেমন: ভার্সন 1.0 / Android 8+ / সম্পূর্ণ ফ্রি — প্রতি লাইনে একটা করে লেখো।',hint_en:'e.g. Version 1.0 / Android 8+ / Completely free — one per line.'}),
+      F('features','ফিচার (প্রতি লাইনে একটা)','Features (one per line)','lines',{rows:6}),
+      F('logo','লোগোর ছবি','Logo image','text',{upload:true,hint_bn:'ছবি upload করলে নামটা নিজে বসে যাবে। ছোট ছবি দিও (১ MB-এর নিচে)।',hint_en:'Uploading an image fills in the name. Use a small image (under 1 MB).'}),
+      F('logo_alt','লোগোর বর্ণনা (ছবি না উঠলে দেখাবে)','Logo description (shown if image fails)'),
+      F('video','প্রমো ভিডিওর ফাইলের নাম','Promo video file name','text',{hint_bn:'বড় ভিডিও/APK এখানে upload কোরো না — GitHub ওয়েবসাইট থেকে upload করে শুধু ফাইলের নামটা এখানে লেখো।',hint_en:'Do not upload big video/APK here — upload it from the GitHub website and type only the file name here.'}),
+      F('video_poster','ভিডিওর পোস্টার ছবি','Video poster image','text',{upload:true}),
+      F('download_url','ডাউনলোড ফাইলের নাম / লিংক','Download file name / link','text',{hint_bn:'APK ফাইলটা GitHub ওয়েবসাইট থেকে upload করে ফাইলের নামটা এখানে লেখো। নিচে পুরো লিংকটা দেখাবে।',hint_en:'Upload the APK from the GitHub website and type the file name here. The full link shows below.'}),
+      F('download_label','ডাউনলোড বোতামের লেখা','Download button text','text',{hint_bn:'যেমন: APK ডাউনলোড',hint_en:'e.g. Download APK'}),
+      F('note','নিচের ছোট নোট','Small note below','textarea',{rows:2}),
+      F('search_keywords','খোঁজার শব্দ (search)','Search keywords','text',{hint_bn:'মানুষ যেসব শব্দ লিখে খুঁজতে পারে, ফাঁক দিয়ে দিয়ে লেখো।',hint_en:'Words people may search with, separated by spaces.'})
+    ]},
+  tips:{label_bn:'টিপস',label_en:'Tips',icon:'💡',titleField:'title',subField:'category',
+    addLabel_bn:'＋ নতুন টিপস যোগ করো',addLabel_en:'＋ Add a new tip',
+    empty_bn:'এখনো কোনো টিপস নেই। নিচের বোতামে চাপ দিয়ে প্রথম টিপসটা যোগ করো।',
+    empty_en:'No tips yet. Tap the button below to add the first tip.',
+    fields:[
+      F('category','ক্যাটাগরি','Category','text',{hint_bn:'যেমন: Android টিপস / ব্যাটারি টিপস',hint_en:'e.g. Android tips / Battery tips'}),
+      F('title','শিরোনাম *','Title *','text',{required:true}),
+      F('summary','ছোট করে সারাংশ','Short summary','textarea',{rows:3}),
+      F('details','বিস্তারিত (প্রতি লাইনে একটা point)','Details (one point per line)','textarea',{rows:8,hint_bn:'প্রতি লাইনের শুরুতে "- " দাও। কোনো লেখা মোটা করতে চাইলে **লেখা** এভাবে লেখো।',hint_en:'Start each line with "- ". For bold text write **text**.'}),
+      F('search_keywords','খোঁজার শব্দ (search)','Search keywords')
+    ]},
+  code:{label_bn:'কোড',label_en:'Code',icon:'💻',titleField:'title',subField:null,
+    addLabel_bn:'＋ নতুন কোড যোগ করো',addLabel_en:'＋ Add new code',
+    empty_bn:'এখনো কোনো কোড নেই। নিচের বোতামে চাপ দিয়ে প্রথম কোডটা যোগ করো।',
+    empty_en:'No code yet. Tap the button below to add the first code.',
+    fields:[
+      F('title','শিরোনাম *','Title *','text',{required:true}),
+      F('description','কোডটা কীসের, ছোট করে','What the code does, briefly','textarea',{rows:3}),
+      F('code','কোড','Code','textarea',{rows:10,mono:true}),
+      F('search_keywords','খোঁজার শব্দ (search)','Search keywords')
+    ]},
+  prompts:{label_bn:'প্রম্পট',label_en:'Prompts',icon:'🎬',titleField:'title',subField:null,
+    addLabel_bn:'＋ নতুন প্রম্পট যোগ করো',addLabel_en:'＋ Add a new prompt',
+    empty_bn:'এখনো কোনো প্রম্পট নেই। নিচের বোতামে চাপ দিয়ে প্রথম প্রম্পটটা যোগ করো।',
+    empty_en:'No prompts yet. Tap the button below to add the first prompt.',
+    fields:[
+      F('title','শিরোনাম *','Title *','text',{required:true}),
+      F('description','প্রম্পটটা কীসের, ছোট করে','What the prompt is for, briefly','textarea',{rows:3}),
+      F('prompt','প্রম্পটের লেখা','Prompt text','textarea',{rows:10}),
+      F('search_keywords','খোঁজার শব্দ (search)','Search keywords')
+    ]}
+};
+var ORDER=['apps','tips','code','prompts'];
+
+var token='', data=null, sha=null, section='apps', dirty=false;
+var editing=null, view='signin', searchText='';
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var toastTimer=null;
+function toast(msg,bad){
+  var el=$('toast'); el.textContent=msg; el.className='glass show'+(bad?' bad':'');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){el.className='glass';},4200);
+}
+function showErr(id,msg){var e=$(id); if(msg){e.textContent=msg;e.style.display='block';}else{e.style.display='none';}}
+function copyText(text){
+  function done(){toast(t('copied'));}
+  function fail(){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');done();}catch(e){toast(t('copyFail'),true);}
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fail);
+  }else fail();
+}
+function downloadLinkFor(value){
+  var v=String(value||'').trim();
+  if(!v)return '';
+  if(/^https?:\/\//i.test(v))return v;
+  return SITE+v.replace(/^\//,'').split('/').map(encodeURIComponent).join('/');
+}
+
+function b64ToText(b64){
+  var bin=atob(String(b64).replace(/\s/g,''));
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function textToB64(text){
+  var bytes=new TextEncoder().encode(text), bin='';
+  bytes.forEach(function(b){bin+=String.fromCharCode(b);});
+  return btoa(bin);
+}
+function bytesToB64(buf){
+  var bytes=new Uint8Array(buf), bin='', CH=0x8000;
+  for(var i=0;i<bytes.length;i+=CH){
+    bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  }
+  return btoa(bin);
+}
+
+function api(path,opts){
+  opts=opts||{};
+  var headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'};
+  if(opts.body)headers['Content-Type']='application/json';
+  return fetch(API+path,{method:opts.method||'GET',headers:headers,body:opts.body?JSON.stringify(opts.body):undefined})
+    .then(function(r){
+      return r.json().catch(function(){return{};}).then(function(j){
+        if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}
+        return j;
+      });
+    });
+}
+function loadContent(){
+  return api('content.json?ref=main').then(function(j){
+    sha=j.sha;
+    data=JSON.parse(b64ToText(j.content));
+    ORDER.forEach(function(k){if(!Array.isArray(data[k]))data[k]=[];});
+    dirty=false; updatePublishBar();
+    return data;
+  });
+}
+function friendlyError(e){
+  if(e.status===401)return t('err401');
+  if(e.status===403)return t('err403');
+  if(e.status===404)return t('err404');
+  return t('errGeneric')(e.message||t('unknown'));
+}
+
+function renderLangPills(){
+  ['langPillSignin','langPillMain'].forEach(function(id){
+    $(id).innerHTML=
+      '<button type="button" data-lang="bn" class="'+(lang==='bn'?'active':'')+'">বাং</button>'
+      +'<button type="button" data-lang="en" class="'+(lang==='en'?'active':'')+'">EN</button>';
+    Array.prototype.forEach.call($(id).querySelectorAll('button'),function(b){
+      b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'));});
+    });
+  });
+}
+function setLang(next){
+  if(next!=='bn'&&next!=='en')return;
+  lang=next;
+  try{localStorage.setItem(LANG_KEY,lang);}catch(e){}
+  document.documentElement.lang=lang;
+  applyStaticText();
+  if(data){
+    if(view==='editor'&&editing)openEditor(editing.section,editing.index,true);
+    else if(view==='settings')renderSettings();
+    else renderList();
+  }
+}
+function applyStaticText(){
+  renderLangPills();
+  $('signinSub').textContent=t('signinSub');
+  $('tokenInput').placeholder=t('tokenPlaceholder');
+  $('tokenHint').textContent=t('tokenHint');
+  if(!$('signinBtn').disabled)$('signinBtn').textContent=t('signin');
+  $('statusLine').textContent=t('statusLine');
+  $('settingsBtn').setAttribute('aria-label',t('settings'));
+  $('searchInput').placeholder=t('searchPlaceholder');
+  $('backBtn').textContent=t('back');
+  $('settingsBackBtn').textContent=t('back');
+  $('settingsTitle').textContent=t('settings');
+  $('applyBtn').textContent=t('apply');
+  $('deleteBtn').textContent=t('delete');
+  $('publishText').innerHTML=t('publishText');
+  if(!$('publishBtn').disabled)$('publishBtn').textContent=t('publish');
+}
+
+function show(next){
+  view=next;
+  $('signinView').style.display=next==='signin'?'block':'none';
+  $('mainView').style.display=next==='main'?'block':'none';
+  $('editorView').style.display=next==='editor'?'block':'none';
+  $('settingsView').style.display=next==='settings'?'block':'none';
+  $('bottomNav').className='bottom glass'+(next==='signin'?'':' show');
+  window.scrollTo(0,0);
+}
+function updatePublishBar(){$('publishBar').className='glass'+(dirty?' show':'');}
+function markDirty(){dirty=true;updatePublishBar();}
+
+function renderNav(){
+  $('bottomNav').innerHTML=ORDER.map(function(k){
+    var n=data?data[k].length:0;
+    return '<button type="button" data-sec="'+k+'" class="'+(k===section&&view!=='settings'?'active':'')+'">'
+      +(n?'<span class="nbadge">'+n+'</span>':'')
+      +'<span class="ic">'+SECTIONS[k].icon+'</span>'+esc(L(SECTIONS[k],'label'))+'</button>';
+  }).join('');
+  Array.prototype.forEach.call($('bottomNav').querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){section=b.getAttribute('data-sec');show('main');renderList();});
+  });
+}
+function itemMatches(cfg,it,q){
+  if(!q)return true;
+  var hay=[it[cfg.titleField],cfg.subField?it[cfg.subField]:'',it.description,it.summary,it.category,it.search_keywords]
+    .join(' ').toLowerCase();
+  return hay.indexOf(q.toLowerCase())!==-1;
+}
+function renderList(){
+  renderNav();
+  var cfg=SECTIONS[section], items=data[section];
+  $('secTitle').textContent=cfg.icon+' '+L(cfg,'label');
+  $('secCount').textContent=t('itemsCount')(items.length);
+  $('addBtn').textContent=L(cfg,'addLabel');
+  var visible=items.map(function(it,i){return{it:it,i:i};})
+    .filter(function(x){return itemMatches(cfg,x.it,searchText.trim());});
+  if(!items.length){
+    $('itemList').innerHTML='<div class="glass empty">'+esc(L(cfg,'empty'))+'</div>';
+    return;
+  }
+  if(!visible.length){
+    $('itemList').innerHTML='<div class="glass empty">'+esc(t('noResults'))+'</div>';
+    return;
+  }
+  $('itemList').innerHTML=visible.map(function(x){
+    var it=x.it,i=x.i;
+    var sub=cfg.subField&&it[cfg.subField]?'<span class="badge">'+esc(it[cfg.subField])+'</span><br>':'';
+    var desc=it.description||it.summary||'';
+    var thumb=section==='apps'&&it.logo?'<img class="thumb" src="'+esc(it.logo)+'" alt="">':'';
+    return '<div class="glass item-card" data-i="'+i+'">'+thumb
+      +'<div class="main">'+sub+'<h3>'+esc(it[cfg.titleField]||t('noName'))+'</h3>'
+      +(desc?'<p>'+esc(desc)+'</p>':'')+'</div>'
+      +'<div class="row-btns">'
+      +'<button type="button" class="mini-btn" data-move="-1" data-i="'+i+'" '+(i===0?'disabled':'')+' aria-label="'+esc(t('moveUp'))+'">↑</button>'
+      +'<button type="button" class="mini-btn" data-move="1" data-i="'+i+'" '+(i===items.length-1?'disabled':'')+' aria-label="'+esc(t('moveDown'))+'">↓</button>'
+      +'</div></div>';
+  }).join('');
+  Array.prototype.forEach.call($('itemList').querySelectorAll('.item-card'),function(card){
+    card.addEventListener('click',function(){openEditor(section,parseInt(card.getAttribute('data-i'),10));});
+  });
+  Array.prototype.forEach.call($('itemList').querySelectorAll('[data-move]'),function(b){
+    b.addEventListener('click',function(ev){
+      ev.stopPropagation();
+      var i=parseInt(b.getAttribute('data-i'),10), j=i+parseInt(b.getAttribute('data-move'),10);
+      var arr=data[section], tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp;
+      markDirty(); renderList();
+    });
+  });
+}
+$('searchInput').addEventListener('input',function(){
+  searchText=$('searchInput').value; renderList();
+});
+
+function blankItem(cfg){
+  var o={}; cfg.fields.forEach(function(f){o[f.key]=f.type==='lines'?[]:'';}); return o;
+}
+function currentFormValues(){
+  if(!editing)return null;
+  var cfg=SECTIONS[editing.section], out={}, ok=true;
+  cfg.fields.forEach(function(f){
+    var el=$('f_'+f.key); if(!el){ok=false;return;}
+    out[f.key]=f.type==='lines'
+      ? el.value.split('\n').map(function(s){return s.trim();}).filter(Boolean)
+      : el.value;
+  });
+  return ok?out:null;
+}
+function openEditor(sec,index,keepValues){
+  var kept=keepValues?currentFormValues():null;
+  section=sec; editing={section:sec,index:index};
+  var cfg=SECTIONS[sec];
+  var item=kept||(index>=0?data[sec][index]:blankItem(cfg));
+  $('editorTitle').textContent=(index>=0?t('editPrefix'):t('newPrefix'))+L(cfg,'label');
+  $('deleteBtn').style.display=index>=0?'block':'none';
+  showErr('editorErr','');
+  $('formFields').innerHTML=cfg.fields.map(function(f){
+    var val=item[f.key];
+    var input;
+    if(f.type==='textarea'||f.type==='lines'){
+      var text=f.type==='lines'?(Array.isArray(val)?val.join('\n'):''):(val||'');
+      input='<textarea id="f_'+f.key+'" rows="'+(f.rows||4)+'" class="'+(f.mono?'mono':'')+'">'+esc(text)+'</textarea>';
+    }else{
+      input='<input type="text" id="f_'+f.key+'" value="'+esc(val||'')+'">';
+    }
+    var upload=f.upload
+      ?'<div class="upload-row"><button type="button" class="icon-btn" data-upload="'+f.key+'">'+esc(t('uploadImg'))+'</button></div>'
+       +'<input type="file" id="file_'+f.key+'" accept="image/*" style="display:none">'
+      :'';
+    var preview=f.key==='download_url'
+      ?'<div class="link-preview" id="dlPreview" style="display:none"></div>'
+      :'';
+    var hint=L(f,'hint');
+    return '<div class="field"><label for="f_'+f.key+'">'+esc(L(f,'label'))+'</label>'+input+preview+upload
+      +(hint?'<p class="hint">'+esc(hint)+'</p>':'')+'</div>';
+  }).join('');
+  Array.prototype.forEach.call($('formFields').querySelectorAll('[data-upload]'),function(b){
+    var key=b.getAttribute('data-upload');
+    b.addEventListener('click',function(){$('file_'+key).click();});
+    $('file_'+key).addEventListener('change',function(ev){
+      var file=ev.target.files[0]; if(file)uploadImage(file,key,b);
+      ev.target.value='';
+    });
+  });
+  if($('f_download_url')){
+    var updatePreview=function(){
+      var link=downloadLinkFor($('f_download_url').value);
+      var box=$('dlPreview');
+      if(!link){box.style.display='none';box.innerHTML='';return;}
+      var appName=$('f_name')?$('f_name').value.trim():'';
+      box.style.display='block';
+      box.innerHTML=esc(t('fullLink'))+'<br><b>'+esc(link)+'</b>'
+        +'<div class="row"><button type="button" class="icon-btn" id="dlCopyBtn">'+esc(t('copy'))+'</button>'
+        +'<button type="button" class="icon-btn" id="dlShareBtn">'+esc(t('copyShare'))+'</button></div>';
+      $('dlCopyBtn').addEventListener('click',function(){copyText(link);});
+      $('dlShareBtn').addEventListener('click',function(){copyText(t('shareText')(appName,link));});
+    };
+    $('f_download_url').addEventListener('input',updatePreview);
+    if($('f_name'))$('f_name').addEventListener('input',updatePreview);
+    updatePreview();
+  }
+  show('editor');
+}
+function collectForm(){
+  var cfg=SECTIONS[editing.section], out={};
+  for(var n=0;n<cfg.fields.length;n++){
+    var f=cfg.fields[n], el=$('f_'+f.key), v=el.value;
+    if(f.required&&!v.trim()){
+      showErr('editorErr',t('required')(L(f,'label').replace(' *','')));el.focus();return null;
+    }
+    out[f.key]=f.type==='lines'
+      ? v.split('\n').map(function(s){return s.trim();}).filter(Boolean)
+      : v.trim();
+  }
+  return out;
+}
+$('applyBtn').addEventListener('click',function(){
+  var item=collectForm(); if(!item)return;
+  if(editing.index>=0)data[editing.section][editing.index]=item;
+  else data[editing.section].push(item);
+  markDirty(); show('main'); renderList();
+  toast(t('keptToast'));
+});
+$('deleteBtn').addEventListener('click',function(){
+  var cfg=SECTIONS[editing.section];
+  var name=data[editing.section][editing.index][cfg.titleField]||t('noName');
+  if(!confirm(t('deleteConfirm')(name)))return;
+  data[editing.section].splice(editing.index,1);
+  markDirty(); show('main'); renderList();
+  toast(t('deletedToast'));
+});
+$('backBtn').addEventListener('click',function(){show('main');renderList();});
+$('addBtn').addEventListener('click',function(){openEditor(section,-1);});
+
+function uploadImage(file,fieldKey,btn){
+  if(file.size>1024*1024){toast(t('imgTooBig'),true);return;}
+  var safe=file.name.replace(/[^A-Za-z0-9._-]/g,'-');
+  var path='uploads/'+Date.now()+'-'+safe;
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>'+esc(t('uploading'));
+  file.arrayBuffer().then(function(buf){
+    return api(path.split('/').map(encodeURIComponent).join('/'),{
+      method:'PUT',
+      body:{message:'Admin panel থেকে ছবি upload: '+safe,content:bytesToB64(buf),branch:'main'}
+    });
+  }).then(function(){
+    $('f_'+fieldKey).value=path;
+    toast(t('imgDone'));
+  }).catch(function(e){
+    toast(friendlyError(e),true);
+  }).then(function(){
+    btn.disabled=false; btn.textContent=t('uploadImg');
+  });
+}
+
+$('publishBtn').addEventListener('click',function(){
+  var btn=$('publishBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>'+esc(t('publishing'));
+  api('content.json',{
+    method:'PUT',
+    body:{message:'Admin panel থেকে ওয়েবসাইটের কনটেন্ট বদলানো হয়েছে',
+          content:textToB64(JSON.stringify(data,null,2)+'\n'),sha:sha,branch:'main'}
+  }).then(function(j){
+    sha=j.content.sha; dirty=false; updatePublishBar();
+    toast(t('publishDone'));
+  }).catch(function(e){
+    if(e.status===409||e.status===422)toast(t('publishConflict'),true);
+    else toast(friendlyError(e),true);
+  }).then(function(){
+    btn.disabled=false; btn.textContent=t('publish');
+  });
+});
+
+function totalItems(){
+  return ORDER.reduce(function(n,k){return n+(data?data[k].length:0);},0);
+}
+function renderSettings(){
+  renderNav();
+  $('settingsTitle').textContent=t('settings');
+  var adminLink=SITE+'admin.html';
+  $('settingsBody').innerHTML=
+    '<div class="glass set-card"><h3>'+esc(t('setLanguage'))+'</h3>'
+    +'<p>'+esc(t('setLanguageDesc'))+'</p>'
+    +'<div class="lang-choice">'
+    +'<button type="button" data-setlang="bn" class="'+(lang==='bn'?'active':'')+'">বাংলা</button>'
+    +'<button type="button" data-setlang="en" class="'+(lang==='en'?'active':'')+'">English</button>'
+    +'</div></div>'
+
+    +'<div class="glass set-card"><h3>'+esc(t('setLinkMaker'))+'</h3>'
+    +'<p>'+esc(t('linkMakerDesc'))+'</p>'
+    +'<div class="field"><label for="lmAppName">'+esc(t('appNameLabel'))+'</label>'
+    +'<input type="text" id="lmAppName" placeholder="'+esc(t('appNamePlaceholder'))+'"></div>'
+    +'<div class="field"><label for="lmFileName">'+esc(t('fileNameLabel'))+'</label>'
+    +'<input type="text" id="lmFileName" placeholder="'+esc(t('fileNamePlaceholder'))+'"></div>'
+    +'<div class="link-preview" id="lmPreview" style="display:none"></div>'
+    +'</div>'
+
+    +'<div class="glass set-card"><h3>'+esc(t('setBackup'))+'</h3>'
+    +'<p>'+esc(t('backupDesc'))+'</p>'
+    +'<div class="set-row">'
+    +'<button type="button" class="icon-btn" id="backupBtn">'+esc(t('backupDownload'))+'</button>'
+    +'<button type="button" class="icon-btn" id="restoreBtn">'+esc(t('backupRestore'))+'</button>'
+    +'</div></div>'
+
+    +'<div class="glass set-card"><h3>'+esc(t('setLinks'))+'</h3>'
+    +'<div class="kv"><span>'+esc(t('siteLabel'))+'</span><span>'+esc(SITE)+'</span></div>'
+    +'<div class="kv"><span>'+esc(t('adminLinkLabel'))+'</span><span>'+esc(adminLink)+'</span></div>'
+    +'<div class="set-row" style="margin-top:14px">'
+    +'<button type="button" class="icon-btn" id="openSiteBtn">'+esc(t('openSite'))+'</button>'
+    +'<button type="button" class="icon-btn" id="copyAdminBtn">'+esc(t('copyAdminLink'))+'</button>'
+    +'</div></div>'
+
+    +'<div class="glass set-card"><h3>'+esc(t('setAccount'))+'</h3>'
+    +'<div class="kv"><span>'+esc(t('repoLabel'))+'</span><span>'+esc(REPO)+'</span></div>'
+    +'<div class="kv"><span>'+esc(t('totalItems'))+'</span><span>'+totalItems()+'</span></div>'
+    +'<div class="kv"><span>'+esc(t('tokenLabel'))+'</span><span>'+esc(t('tokenSaved'))+'</span></div>'
+    +'<div class="kv"><span>'+esc(t('tokenExpiryLabel'))+'</span><span>'+TOKEN_EXPIRY+'</span></div>'
+    +'<p style="margin-top:12px">'+esc(t('tokenExpiryDesc'))+'</p>'
+    +'<button type="button" class="btn btn-danger" id="signoutBtn2">'+esc(t('signOut'))+'</button>'
+    +'</div>';
+
+  Array.prototype.forEach.call($('settingsBody').querySelectorAll('[data-setlang]'),function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-setlang'));});
+  });
+  var updateMaker=function(){
+    var file=$('lmFileName').value.trim();
+    var box=$('lmPreview');
+    if(!file){box.style.display='none';box.innerHTML='';return;}
+    var link=downloadLinkFor(file);
+    var name=$('lmAppName').value.trim();
+    box.style.display='block';
+    box.innerHTML=esc(t('yourLink'))+'<br><b>'+esc(link)+'</b>'
+      +'<div class="row"><button type="button" class="icon-btn" id="lmCopyBtn">'+esc(t('copy'))+'</button>'
+      +'<button type="button" class="icon-btn" id="lmShareBtn">'+esc(t('copyShare'))+'</button></div>';
+    $('lmCopyBtn').addEventListener('click',function(){copyText(link);});
+    $('lmShareBtn').addEventListener('click',function(){copyText(t('shareText')(name,link));});
+  };
+  $('lmFileName').addEventListener('input',updateMaker);
+  $('lmAppName').addEventListener('input',updateMaker);
+
+  $('backupBtn').addEventListener('click',downloadBackup);
+  $('restoreBtn').addEventListener('click',function(){$('restoreFile').click();});
+  $('openSiteBtn').addEventListener('click',function(){window.open(SITE,'_blank');});
+  $('copyAdminBtn').addEventListener('click',function(){copyText(adminLink);});
+  $('signoutBtn2').addEventListener('click',signOut);
+}
+function backupPayload(){
+  return JSON.stringify(data,null,2)+'\n';
+}
+function downloadBackup(){
+  var blob=new Blob([backupPayload()],{type:'application/json'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');
+  var d=new Date(), pad=function(n){return (n<10?'0':'')+n;};
+  a.href=url;
+  a.download='nirobbuilds-backup-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},2000);
+  toast(t('backupDone'));
+}
+function restoreFromText(text){
+  var parsed;
+  try{parsed=JSON.parse(text);}catch(e){toast(t('restoreBad'),true);return false;}
+  var ok=parsed&&typeof parsed==='object'&&ORDER.some(function(k){return Array.isArray(parsed[k]);});
+  if(!ok){toast(t('restoreBad'),true);return false;}
+  if(!confirm(t('restoreConfirm')))return false;
+  ORDER.forEach(function(k){data[k]=Array.isArray(parsed[k])?parsed[k]:[];});
+  markDirty();
+  toast(t('restoreDone'));
+  show('main'); renderList();
+  return true;
+}
+$('restoreFile').addEventListener('change',function(ev){
+  var file=ev.target.files[0]; ev.target.value='';
+  if(!file)return;
+  file.text().then(restoreFromText).catch(function(){toast(t('restoreBad'),true);});
+});
+$('settingsBtn').addEventListener('click',function(){show('settings');renderSettings();});
+$('settingsBackBtn').addEventListener('click',function(){show('main');renderList();});
+
+function signOut(){
+  if(dirty&&!confirm(t('signoutConfirm')))return;
+  token=''; data=null; sha=null; dirty=false; updatePublishBar();
+  try{localStorage.removeItem(TOKEN_KEY);}catch(e){}
+  $('tokenInput').value='';
+  show('signin');
+  toast(t('signedOut'));
+}
+
+function enterApp(){
+  show('main'); renderList();
+}
+function trySignIn(tok,fromStored){
+  token=tok;
+  var btn=$('signinBtn');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>'+esc(t('checking'));
+  showErr('signinErr','');
+  return loadContent().then(function(){
+    try{localStorage.setItem(TOKEN_KEY,token);}catch(e){}
+    enterApp();
+  }).catch(function(e){
+    token='';
+    if(fromStored&&(e.status===401||e.status===403)){
+      try{localStorage.removeItem(TOKEN_KEY);}catch(err){}
+      showErr('signinErr',t('oldToken'));
+    }else{
+      showErr('signinErr',friendlyError(e));
+    }
+    show('signin');
+  }).then(function(){
+    btn.disabled=false; btn.textContent=t('signin');
+  });
+}
+$('signinBtn').addEventListener('click',function(){
+  var tok=$('tokenInput').value.trim();
+  if(!tok){showErr('signinErr',t('pasteTokenFirst'));return;}
+  trySignIn(tok,false);
+});
+$('tokenInput').addEventListener('keydown',function(ev){
+  if(ev.key==='Enter')$('signinBtn').click();
+});
+
+applyStaticText();
+document.documentElement.lang=lang;
+var stored='';
+try{stored=localStorage.getItem(TOKEN_KEY)||'';}catch(e){}
+if(stored){trySignIn(stored,true);}
+else show('signin');
+
+window.__adminTest={SECTIONS:SECTIONS,ORDER:ORDER,STR:STR,textToB64:textToB64,b64ToText:b64ToText,
+  downloadLinkFor:downloadLinkFor,backupPayload:backupPayload,restoreFromText:restoreFromText,
+  setLang:setLang,getLang:function(){return lang;},
+  getData:function(){return data;},getSha:function(){return sha;},getView:function(){return view;}};
+})();
+</script>
+</body>
+</html>
