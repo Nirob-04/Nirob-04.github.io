@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NirobBuilds Admin Panel</title>
+<style>
+  #cms-loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;
+    font:16px system-ui,sans-serif;color:#1c2438;background:#f6f1e7;padding:24px}
+  body:has(.app-shell) #cms-loading{display:none}
+</style>
+</head>
+<body>
+<div id="cms-loading">
+  <p><b>NirobBuilds Admin Panel</b> লোড হচ্ছে…</p>
+  <p>একটু সময় লাগতে পারে। লোড না হলে ইন্টারনেট দেখে পেজটা আবার লোড করো।</p>
+</div>
+<script>window.CMS_MANUAL_INIT = true;</script>
+<script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+<script>
+CMS.init({
+  config: {
+    load_config_file: false,
+    backend: {
+      name: 'github',
+      repo: 'Nirob-04/Nirob-04.github.io',
+      branch: 'main',
+      auth_methods: ['token']
+    },
+    media_folder: 'uploads',
+    public_folder: '/uploads',
+    site_url: 'https://nirob-04.github.io',
+    display_url: 'https://nirob-04.github.io',
+    logo_url: 'https://nirob-04.github.io/nottiva-logo.png',
+    collections: [
+      {
+        name: 'website',
+        label: 'ওয়েবসাইটের কনটেন্ট',
+        description: 'অ্যাপ, টিপস, কোড আর প্রম্পট এখান থেকে বদলাও। Save/Publish দিলে ওয়েবসাইটে আপডেট হয়ে যাবে।',
+        files: [
+          {
+            name: 'content',
+            label: 'সব কনটেন্ট (অ্যাপ / টিপস / কোড / প্রম্পট)',
+            file: 'content.json',
+            format: 'json',
+            fields: [
+              {
+                name: 'apps', label: '📱 আমার অ্যাপস', widget: 'list', summary: '{{name}}',
+                label_singular: 'অ্যাপ',
+                fields: [
+                  { name: 'name', label: 'অ্যাপের নাম', widget: 'string' },
+                  { name: 'badge', label: 'ছোট ব্যাজ (যেমন: নোট অ্যাপ · ফ্রি)', widget: 'string', required: false },
+                  { name: 'description', label: 'অ্যাপের বিবরণ', widget: 'text' },
+                  { name: 'chips', label: 'ছোট তথ্য (ভার্সন, Android, ফ্রি…)', widget: 'list', required: false,
+                    hint: 'প্রতিটা লাইনে একটা করে ছোট তথ্য লেখো।' },
+                  { name: 'features', label: 'ফিচারের তালিকা', widget: 'list', required: false,
+                    hint: 'প্রতিটা লাইনে একটা করে ফিচার লেখো।' },
+                  { name: 'logo', label: 'অ্যাপের লোগো (ছবি)', widget: 'image', required: false },
+                  { name: 'logo_alt', label: 'লোগোর বর্ণনা (ছবি না উঠলে দেখাবে)', widget: 'string', required: false },
+                  { name: 'video', label: 'প্রমো ভিডিওর ফাইল/লিংক (না থাকলে খালি রাখো)', widget: 'string', required: false,
+                    hint: 'যেমন: nottiva-promo.mp4 — বড় ভিডিও GitHub-এ সরাসরি আপলোড করাই ভালো।' },
+                  { name: 'video_poster', label: 'ভিডিওর পোস্টার ছবি (না থাকলে খালি রাখো)', widget: 'string', required: false },
+                  { name: 'download_url', label: 'ডাউনলোড লিংক / APK ফাইলের নাম', widget: 'string', required: false,
+                    hint: 'যেমন: Nottiva-v1.3.1.apk অথবা পুরো লিংক। বড় APK এখান থেকে আপলোড না করে GitHub-এ আপলোড করে ফাইলের নামটা এখানে লেখো।' },
+                  { name: 'download_label', label: 'ডাউনলোড বোতামের লেখা', widget: 'string', required: false, default: 'APK ডাউনলোড' },
+                  { name: 'note', label: 'ডাউনলোডের নিচের ছোট নোট', widget: 'text', required: false },
+                  { name: 'search_keywords', label: 'খোঁজার শব্দ (সার্চে পেতে)', widget: 'string', required: false,
+                    hint: 'বাংলা-ইংরেজি মিলিয়ে লেখো, যেমন: nottiva নোট অ্যাপ download' }
+                ]
+              },
+              {
+                name: 'tips', label: '💡 টিপস ও ট্রিকস', widget: 'list', summary: '{{title}}',
+                label_singular: 'টিপস',
+                fields: [
+                  { name: 'category', label: 'বিভাগ (যেমন: Android টিপস)', widget: 'string', required: false },
+                  { name: 'title', label: 'শিরোনাম', widget: 'string' },
+                  { name: 'summary', label: 'ছোট বিবরণ (প্রথমে দেখাবে)', widget: 'text' },
+                  { name: 'details', label: 'পুরো টিপস (প্রতিটা পয়েন্ট নতুন লাইনে, শুরুতে - দাও)', widget: 'text', required: false,
+                    hint: 'উদাহরণ: - **রিস্টার্ট দাও:** সপ্তাহে একবার… (** এর ভিতরের লেখা মোটা দেখাবে)' },
+                  { name: 'search_keywords', label: 'খোঁজার শব্দ (সার্চে পেতে)', widget: 'string', required: false }
+                ]
+              },
+              {
+                name: 'code', label: '💻 আমার কোড', widget: 'list', summary: '{{title}}',
+                label_singular: 'কোড',
+                fields: [
+                  { name: 'title', label: 'শিরোনাম', widget: 'string' },
+                  { name: 'description', label: 'কোডটা কী কাজে লাগে', widget: 'text' },
+                  { name: 'code', label: 'কোড', widget: 'text' },
+                  { name: 'search_keywords', label: 'খোঁজার শব্দ (সার্চে পেতে)', widget: 'string', required: false }
+                ]
+              },
+              {
+                name: 'prompts', label: '🎬 ভিডিও প্রম্পট', widget: 'list', summary: '{{title}}',
+                label_singular: 'প্রম্পট',
+                fields: [
+                  { name: 'title', label: 'শিরোনাম', widget: 'string' },
+                  { name: 'description', label: 'প্রম্পটটা কী কাজে লাগে', widget: 'text' },
+                  { name: 'prompt', label: 'প্রম্পটের লেখা', widget: 'text' },
+                  { name: 'search_keywords', label: 'খোঁজার শব্দ (সার্চে পেতে)', widget: 'string', required: false }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+});
+</script>
+</body>
+</html>
