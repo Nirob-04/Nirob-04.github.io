@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="NirobBuilds — নিরবের বানানো অ্যাপ, টেক টিপস ও ট্রিকস, কাজের কোড আর ভিডিও প্রম্পট। আমি বানাই, তুমি শেখো।">
+<meta name="theme-color" content="#6c4cf1">
+<link rel="canonical" href="https://nirob-04.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NirobBuilds">
+<meta property="og:title" content="NirobBuilds — আমি বানাই, তুমি শেখো">
+<meta property="og:description" content="নিরবের বানানো অ্যাপ, টেক টিপস ও ট্রিকস, কাজের কোড আর ভিডিও প্রম্পট — সব ফ্রি, শেখার জন্য। Nottiva নোট অ্যাপটাও এখান থেকে ডাউনলোড করা যাবে।">
+<meta property="og:url" content="https://nirob-04.github.io/">
+<meta property="og:image" content="https://nirob-04.github.io/nottiva-promo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NirobBuilds — আমি বানাই, তুমি শেখো">
+<meta name="twitter:description" content="নিরবের বানানো অ্যাপ, টেক টিপস ও ট্রিকস, কাজের কোড আর ভিডিও প্রম্পট — সব ফ্রি, শেখার জন্য।">
+<meta name="twitter:image" content="https://nirob-04.github.io/nottiva-promo-poster.jpg">
+<link rel="icon" type="image/png" href="nottiva-logo.png">
+<title>NirobBuilds — আমি বানাই, তুমি শেখো</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  :root{
+    --ink:#1c2438;
+    --ink-soft:#4a546e;
+    --ink-faint:#7c86a3;
+    --purple:#6c4cf1;
+    --purple-deep:#5438d6;
+    --teal:#0fb5a3;
+    --pink:#f27bb5;
+    --glass:rgba(255,255,255,.58);
+    --glass-strong:rgba(255,255,255,.78);
+    --glass-edge:rgba(255,255,255,.85);
+    --shadow:0 18px 44px rgba(84,72,160,.16), 0 3px 10px rgba(84,72,160,.08);
+    --shadow-sm:0 10px 26px rgba(84,72,160,.13), 0 2px 6px rgba(84,72,160,.07);
+    --radius:26px;
+  }
+  body{
+    margin:0;
+    font-family:"Hind Siliguri",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(720px 520px at 8% -4%, rgba(167,139,250,.50), transparent 62%),
+      radial-gradient(680px 520px at 96% 6%, rgba(94,234,212,.48), transparent 62%),
+      radial-gradient(760px 620px at 50% 108%, rgba(249,168,212,.42), transparent 64%),
+      linear-gradient(160deg,#f3efe6 0%,#eef0f7 48%,#e9f4f1 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:rgba(108,76,241,.28)}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  /* ---------- nav ---------- */
+  .nav-shell{position:sticky;top:12px;z-index:50;padding:12px 14px 0}
+  .nav{
+    max-width:1080px;margin:0 auto;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:10px 12px 10px 16px;border-radius:999px;
+    background:var(--glass-strong);
+    -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+    border:1px solid var(--glass-edge);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 #fff;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Baloo Da 2",cursive;font-weight:800;font-size:1.22rem;letter-spacing:.2px;min-height:44px}
+  .brand-mark{
+    width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--purple),var(--teal));
+    color:#fff;font-family:"JetBrains Mono",monospace;font-size:.86rem;font-weight:600;
+    box-shadow:0 8px 18px rgba(108,76,241,.38), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .brand em{font-style:normal;background:linear-gradient(90deg,var(--purple-deep),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:.98rem;color:var(--ink-soft);
+    padding:10px 13px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;
+    transition:background .18s,color .18s;
+  }
+  .nav-links a:hover{background:rgba(255,255,255,.85);color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 30px;text-align:center}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:7px 16px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--purple-deep);
+    background:var(--glass);border:1px solid var(--glass-edge);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 #fff;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(15,181,163,.18)}
+  .hero h1{
+    font-family:"Baloo Da 2",cursive;font-weight:800;
+    font-size:clamp(2.9rem,9vw,5.4rem);line-height:1.04;margin:20px 0 4px;letter-spacing:.5px;
+  }
+  .hero h1 .grad{background:linear-gradient(92deg,var(--purple-deep) 10%,#2a9df4 55%,var(--teal) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .tagline{font-family:"Baloo Da 2",cursive;font-size:clamp(1.35rem,4.4vw,2rem);font-weight:700;color:var(--ink);margin:6px 0 0}
+  .hero .tagline span{color:var(--purple-deep)}
+  .hero p.lead{max-width:640px;margin:16px auto 0;font-size:1.12rem;line-height:1.75;color:var(--ink-soft)}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font-weight:700;font-size:1.05rem;padding:13px 26px;border-radius:999px;min-height:52px;
+    border:1px solid transparent;transition:transform .15s,box-shadow .15s;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{
+    color:#fff;background:linear-gradient(120deg,var(--purple),#4f7df0 60%,var(--teal));
+    box-shadow:0 14px 30px rgba(108,76,241,.38), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:hover{box-shadow:0 18px 36px rgba(108,76,241,.45), inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-glass{
+    color:var(--ink);background:var(--glass-strong);border-color:var(--glass-edge);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 #fff;
+  }
+  .hero-chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .chip{
+    padding:7px 15px;border-radius:999px;font-weight:600;font-size:.94rem;color:var(--ink-soft);
+    background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.75);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+
+  /* ---------- search / filter ---------- */
+  .finder{margin:34px auto 6px;max-width:760px}
+  .searchbar{
+    display:flex;align-items:center;gap:10px;padding:8px 8px 8px 20px;border-radius:999px;
+    background:var(--glass-strong);border:1px solid var(--glass-edge);
+    -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
+    box-shadow:var(--shadow), inset 0 1px 0 #fff;
+  }
+  .searchbar svg{flex:none;color:var(--ink-faint)}
+  .searchbar input{
+    flex:1;min-width:0;border:0;background:transparent;outline:none;
+    font-family:inherit;font-size:1.05rem;color:var(--ink);min-height:44px;
+  }
+  .searchbar input::placeholder{color:var(--ink-faint)}
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .filter-btn{
+    border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    color:var(--ink-soft);font-weight:700;font-size:.98rem;
+    padding:10px 19px;border-radius:999px;min-height:44px;
+    box-shadow:0 6px 16px rgba(84,72,160,.10), inset 0 1px 0 #fff;
+    transition:background .18s,color .18s;
+  }
+  .filter-btn[aria-pressed="true"]{
+    color:#fff;border-color:transparent;
+    background:linear-gradient(120deg,var(--purple),var(--teal));
+    box-shadow:0 10px 22px rgba(108,76,241,.36), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .no-results{
+    display:none;text-align:center;margin:36px auto 0;max-width:520px;
+    padding:26px 22px;border-radius:var(--radius);color:var(--ink-soft);font-size:1.05rem;line-height:1.7;
+    background:var(--glass);border:1px dashed rgba(108,76,241,.4);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .no-results.show{display:block}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0 6px;scroll-margin-top:110px}
+  .sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+  .sec-head h2{font-family:"Baloo Da 2",cursive;font-size:clamp(1.8rem,5vw,2.4rem);font-weight:800;margin:0;line-height:1.15}
+  .sec-head p{margin:0;color:var(--ink-soft);font-size:1.02rem;line-height:1.6;max-width:520px;padding-bottom:4px}
+  .sec-icon{
+    width:52px;height:52px;border-radius:17px;flex:none;display:grid;place-items:center;color:#fff;
+    box-shadow:0 12px 24px rgba(84,72,160,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .sec-icon svg{width:26px;height:26px}
+  .ic-apps{background:linear-gradient(135deg,var(--purple),#8b5cf6)}
+  .ic-tips{background:linear-gradient(135deg,#f59e0b,#f27bb5)}
+  .ic-code{background:linear-gradient(135deg,#2563eb,var(--teal))}
+  .ic-prompt{background:linear-gradient(135deg,#db2777,#f59e0b)}
+  .ic-guide{background:linear-gradient(135deg,var(--teal),#22c55e)}
+  .ic-about{background:linear-gradient(135deg,#4f7df0,var(--purple))}
+
+  .card{
+    border-radius:var(--radius);
+    background:var(--glass);
+    -webkit-backdrop-filter:blur(18px) saturate(1.45);backdrop-filter:blur(18px) saturate(1.45);
+    border:1px solid var(--glass-edge);
+    box-shadow:var(--shadow), inset 0 1px 0 #fff;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .post{padding:24px;display:flex;flex-direction:column;gap:10px}
+  .post .cat{
+    align-self:flex-start;font-size:.82rem;font-weight:700;letter-spacing:.3px;
+    padding:4px 12px;border-radius:999px;color:var(--purple-deep);
+    background:rgba(108,76,241,.13);border:1px solid rgba(108,76,241,.18);
+  }
+  .post .cat.amber{color:#b45309;background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.25)}
+  .post .cat.teal{color:#0b7c6f;background:rgba(15,181,163,.14);border-color:rgba(15,181,163,.25)}
+  .post .cat.pink{color:#be185d;background:rgba(242,123,181,.16);border-color:rgba(242,123,181,.28)}
+  .post h3{font-family:"Baloo Da 2",cursive;font-size:1.32rem;font-weight:700;margin:0;line-height:1.35}
+  .post p{margin:0;color:var(--ink-soft);line-height:1.75;font-size:1rem}
+  .post .more{display:none}
+  .post.open .more{display:block}
+  .post ul{margin:2px 0 0;padding-left:20px;color:var(--ink-soft);line-height:1.85;font-size:1rem}
+  .post ul b{color:var(--ink)}
+  .toggle-btn{
+    margin-top:auto;align-self:flex-start;border:0;background:transparent;
+    color:var(--purple-deep);font-weight:700;font-size:1rem;padding:10px 2px;min-height:44px;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .toggle-btn svg{transition:transform .2s}
+  .post.open .toggle-btn svg{transform:rotate(180deg)}
+
+  /* ---------- featured app ---------- */
+  .app-feature{padding:30px;display:grid;grid-template-columns:190px 1fr;gap:30px;align-items:center}
+  .app-logo{
+    width:190px;height:190px;border-radius:44px;object-fit:cover;display:block;
+    box-shadow:0 24px 44px rgba(84,72,160,.30), inset 0 1px 0 #fff;
+    border:1px solid rgba(255,255,255,.9);
+  }
+  .app-feature h3{font-family:"Baloo Da 2",cursive;font-size:2.1rem;font-weight:800;margin:8px 0 2px;line-height:1.15}
+  .app-feature .app-sub{color:var(--ink-soft);font-size:1.06rem;line-height:1.75;margin:0;max-width:600px}
+  .app-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .app-meta .chip{background:rgba(255,255,255,.72);color:var(--ink);font-size:.9rem;padding:6px 13px}
+  .feature-list{
+    list-style:none;margin:18px 0 0;padding:0;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px 20px;
+    color:var(--ink-soft);font-size:1rem;line-height:1.55;
+  }
+  .feature-list li{display:flex;gap:9px;align-items:flex-start}
+  .feature-list svg{flex:none;margin-top:4px;color:var(--teal)}
+  .app-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+  .promo-wrap{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .promo-video{width:min(320px,100%);aspect-ratio:9/16;border-radius:28px;object-fit:cover;background:#111;box-shadow:0 24px 50px rgba(80,60,180,.28);border:1px solid rgba(255,255,255,.65)}
+  .promo-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+  .promo-logo{width:56px;height:56px;border-radius:16px;box-shadow:0 10px 24px rgba(80,60,180,.22)}
+  .promo-name{font-weight:800;font-size:1.15rem}
+
+  .btn-download{
+    color:#fff;background:linear-gradient(120deg,var(--purple),#4f7df0 60%,var(--teal));
+    box-shadow:0 14px 30px rgba(108,76,241,.38), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .app-note{color:var(--ink-faint);font-size:.94rem;line-height:1.6}
+  .coming{padding:26px;text-align:center;color:var(--ink-soft);line-height:1.75;margin-top:18px}
+  .coming b{font-family:"Baloo Da 2",cursive;font-size:1.25rem;color:var(--ink);display:block;margin-bottom:4px}
+
+  /* ---------- code & prompts ---------- */
+  .code-card{padding:24px;display:flex;flex-direction:column;gap:12px}
+  .code-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .code-head h3{font-family:"Baloo Da 2",cursive;font-size:1.28rem;font-weight:700;margin:0;line-height:1.35;flex:1;min-width:180px}
+  .copy-btn{
+    border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.75);
+    color:var(--purple-deep);font-weight:700;font-size:.94rem;
+    padding:9px 17px;border-radius:999px;min-height:44px;
+    display:inline-flex;align-items:center;gap:7px;
+    box-shadow:0 6px 16px rgba(84,72,160,.12), inset 0 1px 0 #fff;
+    transition:background .18s,color .18s;
+  }
+  .copy-btn.copied{background:linear-gradient(120deg,var(--teal),#22c55e);color:#fff;border-color:transparent}
+  .code-card>p{margin:0;color:var(--ink-soft);line-height:1.75}
+  pre{
+    margin:0;padding:18px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;
+    background:rgba(28,36,56,.92);color:#d7e3ff;
+    font-family:"JetBrains Mono",monospace;font-size:.86rem;line-height:1.7;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 12px 26px rgba(28,36,56,.22);
+  }
+  pre .c{color:#8ea3c7}
+  pre .k{color:#c4b5fd}
+  pre .s{color:#6ee7b7}
+  .prompt-box{
+    margin:0;padding:18px 20px;border-radius:18px;
+    background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);
+    color:var(--ink);line-height:1.85;font-size:1rem;white-space:pre-line;
+    box-shadow:inset 0 1px 0 #fff;
+  }
+
+  /* ---------- guide ---------- */
+  .steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
+  .step{padding:24px;position:relative}
+  .step-num{
+    width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+    font-family:"Baloo Da 2",cursive;font-weight:800;font-size:1.3rem;color:#fff;
+    background:linear-gradient(135deg,var(--teal),#22c55e);
+    box-shadow:0 10px 20px rgba(15,181,163,.35), inset 0 1px 0 rgba(255,255,255,.55);
+    margin-bottom:14px;
+  }
+  .step h3{font-family:"Baloo Da 2",cursive;font-size:1.28rem;font-weight:700;margin:0 0 6px}
+  .step p{margin:0;color:var(--ink-soft);line-height:1.78;font-size:1rem}
+  .step p b{color:var(--ink)}
+
+  /* ---------- about / footer ---------- */
+  .about{padding:32px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .about-avatar{
+    width:110px;height:110px;border-radius:34px;display:grid;place-items:center;flex:none;
+    font-family:"Baloo Da 2",cursive;font-weight:800;font-size:2.6rem;color:#fff;
+    background:linear-gradient(140deg,var(--purple),#4f7df0 55%,var(--teal));
+    box-shadow:0 20px 38px rgba(108,76,241,.38), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .about h3{font-family:"Baloo Da 2",cursive;font-size:1.7rem;font-weight:800;margin:0 0 6px}
+  .about p{margin:0;color:var(--ink-soft);line-height:1.82;font-size:1.05rem;max-width:680px}
+  footer{padding:56px 0 42px;text-align:center;color:var(--ink-faint)}
+  footer .f-brand{font-family:"Baloo Da 2",cursive;font-weight:800;font-size:1.3rem;color:var(--ink)}
+  footer .f-brand em{font-style:normal;background:linear-gradient(90deg,var(--purple-deep),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  footer p{margin:6px 0 0;line-height:1.7;font-size:.98rem}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);z-index:80;opacity:0;pointer-events:none;
+    background:rgba(28,36,56,.94);color:#fff;font-weight:600;
+    padding:13px 24px;border-radius:999px;box-shadow:0 16px 34px rgba(28,36,56,.35);
+    transition:transform .28s,opacity .28s;max-width:calc(100vw - 36px);text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  [hidden]{display:none !important}
+
+  @media (max-width:680px){
+    .nav{border-radius:28px;justify-content:center}
+    .nav-links{margin-left:0;justify-content:center}
+    .nav-links a{padding:9px 11px;font-size:.95rem}
+    .hero{padding-top:40px}
+    .app-feature{grid-template-columns:1fr;text-align:center;padding:26px 22px}
+    .app-logo{margin:0 auto;width:160px;height:160px}
+    .app-feature .app-sub{margin:0 auto}
+    .app-meta,.app-actions{justify-content:center}
+    .feature-list{text-align:left}
+    .about{grid-template-columns:1fr;text-align:center;padding:28px 22px}
+    .about-avatar{margin:0 auto}
+    .about p{margin:0 auto}
+    section{scroll-margin-top:150px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-shell">
+  <nav class="nav" aria-label="প্রধান মেনু">
+    <a class="brand" href="#top"><span class="brand-mark">&lt;/&gt;</span>Nirob<em>Builds</em></a>
+    <div class="nav-links">
+      <a href="#apps">অ্যাপস</a>
+      <a href="#tips">টিপস</a>
+      <a href="#code">কোড</a>
+      <a href="#prompts">প্রম্পট</a>
+      <a href="#guide">গাইড</a>
+      <a href="#about">আমার কথা</a>
+    </div>
+  </nav>
+</div>
+
+<header class="hero wrap" id="top">
+  <span class="hero-badge"><span class="dot"></span>নিরবের নিজের টেক ঠিকানা</span>
+  <h1>Nirob<span class="grad">Builds</span></h1>
+  <p class="tagline">আমি বানাই, <span>তুমি শেখো</span></p>
+  <p class="lead">আমার বানানো অ্যাপ, কাজের টেক টিপস ও ট্রিকস, নিজের লেখা কোড আর ভিডিও বানানোর প্রম্পট — যা যা মানুষকে জানাতে চাই, সব এক জায়গায়। এখানে কিছু বিক্রি হয় না, সবই শেখার জন্য।</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#apps">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      আমার অ্যাপস দেখো
+    </a>
+    <a class="btn btn-glass" href="#tips">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      টিপস ও ট্রিকস
+    </a>
+  </div>
+  <div class="hero-chips" aria-hidden="true">
+    <span class="chip">অ্যাপস</span>
+    <span class="chip">টিপস ও ট্রিকস</span>
+    <span class="chip">কাজের কোড</span>
+    <span class="chip">ভিডিও প্রম্পট</span>
+    <span class="chip">অ্যাপ বানানোর গাইড</span>
+  </div>
+
+  <div class="finder">
+    <label class="searchbar">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="খুঁজো — যেমন: Nottiva, ব্যাটারি, প্রম্পট…" aria-label="সাইটে খুঁজো">
+    </label>
+    <div class="filters" role="group" aria-label="বিষয় অনুযায়ী ছাঁকো">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">সব</button>
+      <button class="filter-btn" data-filter="apps" aria-pressed="false">অ্যাপস</button>
+      <button class="filter-btn" data-filter="tips" aria-pressed="false">টিপস</button>
+      <button class="filter-btn" data-filter="code" aria-pressed="false">কোড</button>
+      <button class="filter-btn" data-filter="prompts" aria-pressed="false">প্রম্পট</button>
+      <button class="filter-btn" data-filter="guide" aria-pressed="false">গাইড</button>
+    </div>
+    <p class="no-results" id="noResults">এই খোঁজে কিছু পাওয়া গেল না। অন্য শব্দ লিখে দেখো, অথবা উপরের “সব” বোতামে চাপ দাও।</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= APPS ================= -->
+  <section id="apps" data-section="apps">
+    <div class="sec-head">
+      <span class="sec-icon ic-apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+      <div>
+        <h2>আমার অ্যাপস</h2>
+        <p>আমি যেসব অ্যাপ বানিয়ে পাবলিশ করেছি, সেগুলোর লিংক এখানেই পাবে।</p>
+      </div>
+    </div>
+
+    <div id="appsList"><div class="card coming">লোড হচ্ছে…</div></div>
+
+    <div class="card coming searchable" data-cat="apps" data-search="নতুন অ্যাপ আসছে coming soon next app">
+      <b>পরের অ্যাপ আসছে…</b>
+      নতুন কিছু বানালেই সবার আগে এখানে পাবে। ততদিন Nottiva ব্যবহার করে দেখো, আর নিচের টিপসগুলো পড়ো।
+    </div>
+  </section>
+
+  <!-- ================= TIPS ================= -->
+  <section id="tips" data-section="tips">
+    <div class="sec-head">
+      <span class="sec-icon ic-tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg></span>
+      <div>
+        <h2>টিপস ও ট্রিকস</h2>
+        <p>ফোন আর টেক নিয়ে ছোট ছোট কাজের জিনিস, সহজ বাংলায়।</p>
+      </div>
+    </div>
+
+    <div class="grid" id="tipsList"><div class="card coming">লোড হচ্ছে…</div></div>
+  </section>
+
+  <!-- ================= CODE ================= -->
+  <section id="code" data-section="code">
+    <div class="sec-head">
+      <span class="sec-icon ic-code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg></span>
+      <div>
+        <h2>আমার কোড</h2>
+        <p>নিজের বানানো কাজের কোড — কপি করে নিজের প্রজেক্টে ব্যবহার করতে পারো।</p>
+      </div>
+    </div>
+
+    <div class="grid" id="codeList"><div class="card coming">লোড হচ্ছে…</div></div>
+  </section>
+
+  <!-- ================= PROMPTS ================= -->
+  <section id="prompts" data-section="prompts">
+    <div class="sec-head">
+      <span class="sec-icon ic-prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+      <div>
+        <h2>ভিডিও প্রম্পট</h2>
+        <p>ভিডিও বানাতে যেসব প্রম্পট আমি ব্যবহার করি — কপি করে নিজের মতো বদলে নাও।</p>
+      </div>
+    </div>
+
+    <div class="grid" id="promptsList"><div class="card coming">লোড হচ্ছে…</div></div>
+  </section>
+
+  <!-- ================= GUIDE ================= -->
+  <section id="guide" data-section="guide">
+    <div class="sec-head">
+      <span class="sec-icon ic-guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <div>
+        <h2>অ্যাপ বানাতে যা লাগে</h2>
+        <p>নিজে অ্যাপ বানিয়ে Nottiva পর্যন্ত আসতে যা যা শিখেছি, ধাপে ধাপে সাজিয়ে দিলাম।</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <article class="card step searchable" data-cat="guide" data-search="আইডিয়া idea সমস্যা অ্যাপ পরিকল্পনা">
+        <div class="step-num">১</div>
+        <h3>আইডিয়া আর সমস্যা</h3>
+        <p>ভালো অ্যাপ শুরু হয় একটা <b>আসল সমস্যা</b> থেকে। নিজেকে জিজ্ঞেস করো — কার, কোন কাজটা সহজ হবে? Nottiva এসেছিল নিজের লেখালেখির দরকার থেকেই। প্রথমে ছোট করে শুরু করো, সব ফিচার একসাথে নয়।</p>
+      </article>
+
+      <article class="card step searchable" data-cat="guide" data-search="ডিজাইন design ui রঙ ফন্ট লোগো">
+        <div class="step-num">২</div>
+        <h3>ডিজাইন ঠিক করা</h3>
+        <p>কোড লেখার আগে <b>দেখতে কেমন হবে</b> ঠিক করে নাও — রঙ, ফন্ট, লোগো। পছন্দের অ্যাপের স্ক্রিনশট জমিয়ে রেফারেন্স বানাও। লোগো আর অ্যাপের চেহারা একই ধাঁচের হলে মানুষ মনে রাখে।</p>
+      </article>
+
+      <article class="card step searchable" data-cat="guide" data-search="বানানো build code টেস্ট test apk ফোনে চালানো">
+        <div class="step-num">৩</div>
+        <h3>বানানো আর টেস্ট</h3>
+        <p>একটা একটা করে ফিচার বানাও, প্রতিবার <b>নিজের ফোনে চালিয়ে</b> দেখো। বন্ধুদের দিয়ে ব্যবহার করাও — তারা যেখানে আটকায়, সেখানেই ঠিক করার জায়গা। ভার্সন নম্বর ধরে ধরে এগোও।</p>
+      </article>
+
+      <article class="card step searchable" data-cat="guide" data-search="play store publish পাবলিশ খরচ 25 dollar tester aab">
+        <div class="step-num">৪</div>
+        <h3>Play Store-এ তোলা</h3>
+        <p>Google Play ডেভেলপার অ্যাকাউন্টে একবার <b>$25</b> লাগে। নতুন অ্যাকাউন্টে অ্যাপ ছাড়ার আগে <b>12 জন টেস্টার দিয়ে 14 দিন</b> টেস্ট করাতে হয়, আর ফাইল দিতে হয় <b>AAB</b> ফরম্যাটে। এই ধাপের জন্য আগে থেকে সময় হাতে রাখো।</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-icon ic-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+      <div>
+        <h2>আমার কথা</h2>
+      </div>
+    </div>
+    <div class="card about">
+      <div class="about-avatar" aria-hidden="true">N</div>
+      <div>
+        <h3>আমি নিরব</h3>
+        <p>আমি অ্যাপ বানাই, ভিডিও বানাই, আর টেক নিয়ে যা শিখি তা মানুষকে জানাতে ভালোবাসি। Nottiva আমার বানানো নোট অ্যাপ। এই ওয়েবসাইটটা আমার সব কাজের এক ঠিকানা — নতুন অ্যাপ, টিপস, কোড আর প্রম্পট যা-ই বানাই, সবার আগে এখানেই পাবে। এখানে কিছু বিক্রি হয় না; শিখতে এসেছো, শিখে যাও — আর ভালো লাগলে বন্ধুদেরও জানিয়ে দিও।</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div class="f-brand">Nirob<em>Builds</em></div>
+  <p>আমি বানাই, তুমি শেখো।<br>© ২০২৬ নিরব · nirobbuilds.is-a.dev</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  /* copy buttons */
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest('[data-copy]'); if(!btn) return;
+    (function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if(!el) return;
+      var text = el.textContent.trim();
+      var label = btn.querySelector('span');
+      function done(){
+        btn.classList.add('copied');
+        if(label) label.textContent = 'কপি হয়েছে ✓';
+        showToast('কপি হয়ে গেছে — যেখানে খুশি বসাও');
+        setTimeout(function(){
+          btn.classList.remove('copied');
+          if(label) label.textContent = 'কপি করো';
+        }, 2000);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(e){ showToast('কপি করা গেল না — লেখাটা সিলেক্ট করে কপি করো'); }
+        document.body.removeChild(ta);
+      }
+    })();
+  });
+
+  /* expandable tips */
+  document.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.toggle-btn'); if(!btn) return;
+    (function(){
+      var card = btn.closest('.post');
+      var open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.firstChild.textContent = open ? 'কম দেখাও ' : 'পুরোটা পড়ো ';
+    })();
+  });
+
+  /* search + filter */
+  var searchInput = document.getElementById('search');
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var sections = document.querySelectorAll('[data-section]');
+  var noResults = document.getElementById('noResults');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var anyVisible = false;
+    document.querySelectorAll('.searchable').forEach(function(card){
+      var catOk = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+      var hay = (card.getAttribute('data-search') + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || hay.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.hidden = !show;
+      if(show) anyVisible = true;
+    });
+    sections.forEach(function(sec){
+      var visible = sec.querySelectorAll('.searchable:not([hidden])').length;
+      sec.hidden = visible === 0;
+    });
+    noResults.classList.toggle('show', !anyVisible);
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      activeFilter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      applyFilter();
+      if(activeFilter !== 'all'){
+        var target = document.getElementById(activeFilter);
+        if(target && !target.hidden) target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---- content.json থেকে অ্যাপ/টিপস/কোড/প্রম্পট ---- */
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function bold(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');}
+  var checkSvg='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var copySvg='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  var chevSvg='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  function appCard(a){
+    var chips=(a.chips||[]).map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join('');
+    var feats=(a.features||[]).map(function(f){return '<li>'+checkSvg+esc(f)+'</li>';}).join('');
+    var media='';
+    if(a.video){
+      media='<div class="promo-wrap"><video class="promo-video" controls playsinline preload="metadata"'
+        +(a.video_poster?' poster="'+esc(a.video_poster)+'"':'')+' src="'+esc(a.video)+'"></video>'
+        +'<div class="promo-bar">'+(a.logo?'<img class="promo-logo" src="'+esc(a.logo)+'" alt="'+esc(a.name)+' logo">':'')
+        +'<span class="promo-name">'+esc(a.name)+'</span>'
+        +(a.download_url?'<a class="btn btn-download" href="'+esc(a.download_url)+'" download>'+esc(a.download_label||'ডাউনলোড')+'</a>':'')
+        +'</div></div>';
+    } else if(a.download_url){
+      media='<div class="app-actions"><a class="btn btn-download" href="'+esc(a.download_url)+'" download>'+esc(a.download_label||'ডাউনলোড')+'</a></div>';
+    }
+    return '<article class="card app-feature searchable" data-cat="apps" data-search="'+esc(a.search_keywords||a.name)+'">'
+      +(a.logo?'<img class="app-logo" src="'+esc(a.logo)+'" alt="'+esc(a.logo_alt||(a.name+' অ্যাপের লোগো'))+'">':'')
+      +'<div>'
+      +(a.badge?'<span class="cat" style="align-self:flex-start;font-size:.82rem;font-weight:700;padding:4px 12px;border-radius:999px;color:var(--purple-deep);background:rgba(108,76,241,.13);border:1px solid rgba(108,76,241,.18)">'+esc(a.badge)+'</span>':'')
+      +'<h3>'+esc(a.name)+'</h3><p class="app-sub">'+esc(a.description)+'</p>'
+      +(chips?'<div class="app-meta">'+chips+'</div>':'')
+      +(feats?'<ul class="feature-list">'+feats+'</ul>':'')
+      +media
+      +(a.note?'<div class="app-actions"><span class="app-note">'+esc(a.note).replace(/\n/g,'<br>')+'</span></div>':'')
+      +'</div></article>';
+  }
+  function tipCard(t){
+    var items=String(t.details||'').split('\n').map(function(l){return l.replace(/^\s*-\s*/,'').trim();}).filter(Boolean)
+      .map(function(l){return '<li>'+bold(l)+'</li>';}).join('');
+    return '<article class="card post searchable" data-cat="tips" data-search="'+esc(t.search_keywords||t.title)+'">'
+      +(t.category?'<span class="cat amber">'+esc(t.category)+'</span>':'')
+      +'<h3>'+esc(t.title)+'</h3><p>'+esc(t.summary)+'</p>'
+      +(items?'<div class="more"><ul>'+items+'</ul></div>'
+        +'<button class="toggle-btn" type="button" aria-expanded="false">পুরোটা পড়ো '+chevSvg+'</button>':'')
+      +'</article>';
+  }
+  function codeCard(c,i,kind){
+    var id=kind+'Copy'+i;
+    var body = kind==='code'
+      ? '<pre id="'+id+'">'+esc(c.code)+'</pre>'
+      : '<p class="prompt-box" id="'+id+'">'+esc(c.prompt)+'</p>';
+    return '<article class="card code-card searchable" data-cat="'+(kind==='code'?'code':'prompts')+'" data-search="'+esc(c.search_keywords||c.title)+'">'
+      +'<div class="code-head"><h3>'+esc(c.title)+'</h3>'
+      +'<button class="copy-btn" type="button" data-copy="'+id+'">'+copySvg+'<span>কপি করো</span></button></div>'
+      +'<p>'+esc(c.description)+'</p>'+body+'</article>';
+  }
+  function renderContent(data){
+    document.getElementById('appsList').innerHTML=(data.apps||[]).map(appCard).join('');
+    document.getElementById('tipsList').innerHTML=(data.tips||[]).map(tipCard).join('');
+    document.getElementById('codeList').innerHTML=(data.code||[]).map(function(c,i){return codeCard(c,i,'code');}).join('');
+    document.getElementById('promptsList').innerHTML=(data.prompts||[]).map(function(c,i){return codeCard(c,i,'prompts');}).join('');
+    applyFilter();
+  }
+  function contentError(){
+    var msg='<div class="card coming"><b>কনটেন্ট লোড করা গেল না।</b> ইন্টারনেট সংযোগ দেখে পেজটা আবার লোড করো।</div>';
+    ['appsList','tipsList','codeList','promptsList'].forEach(function(id){
+      var el=document.getElementById(id); if(el) el.innerHTML=msg;
+    });
+  }
+  fetch('content.json',{cache:'no-cache'}).then(function(r){
+    if(!r.ok) throw new Error(r.status); return r.json();
+  }).then(renderContent).catch(contentError);
+})();
+</script>
+</body>
+</html>
